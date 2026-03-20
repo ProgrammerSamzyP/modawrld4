@@ -1,0 +1,3518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="google700eeef86361e5f2.html" />
+  <title>Moda Wrld | Swag</title>
+  <link rel="icon" href="logo.jpeg" type="image/png">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Payment SDKs -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: "#000000",
+              gold: "#C41E3A",
+              charcoal: "#2C2C2C",
+              offwhite: "#FFFFFF",
+              cream: "#F5F5F0",
+              whatsapp: "#25D366",
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', "serif"],
+            sans: ['"Montserrat"', "sans-serif"],
+          },
+          animation: {
+            "fade-in": "fadeIn 1s ease-out",
+            "slide-up": "slideUp 0.8s ease-out",
+          },
+          keyframes: {
+            fadeIn: {
+              "0%": { opacity: "0" },
+              "100%": { opacity: "1" },
+            },
+            slideUp: {
+              "0%": { transform: "translateY(20px)", opacity: "0" },
+              "100%": { transform: "translateY(0)", opacity: "1" },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Reset and Base Styles */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 14px;
+    }
+
+    @media (min-width: 640px) {
+      html {
+        font-size: 16px;
+      }
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Navigation Dropdown Fixes */
+    #account-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 0.5rem;
+      width: 16rem;
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb;
+      z-index: 50;
+      display: none;
+    }
+
+    #account-dropdown.active {
+      display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    /* Mobile Menu Fixes */
+    #mobile-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      z-index: 40;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(150%);
+      z-index: 9999;
+      max-width: 90vw;
+      width: auto;
+      min-width: 300px;
+      word-wrap: break-word;
+      transition: transform 0.3s ease-in-out;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (min-width: 768px) {
+      #toast {
+        bottom: 30px;
+        right: 30px;
+        left: auto;
+        transform: translateX(0) translateY(150%);
+        min-width: 350px;
+      }
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      #toast.show {
+        transform: translateX(0) translateY(0);
+      }
+    }
+
+    #toast.hide {
+      transform: translateX(-50%) translateY(150%);
+    }
+
+    @media (min-width: 768px) {
+      #toast.hide {
+        transform: translateX(0) translateY(150%);
+      }
+    }
+
+    /* Payment Methods */
+    .payment-method {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    .payment-method:hover,
+    .payment-method.selected {
+      border-color: #c41e3a;
+      background: rgba(196, 30, 58, 0.1);
+    }
+    .payment-method.selected {
+      border-color: #000000;
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    /* WhatsApp Float Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      z-index: 40;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @media (min-width: 768px) {
+      .whatsapp-float {
+        bottom: 30px;
+        right: 30px;
+      }
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    @media (min-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #000000;
+      border-radius: 3px;
+    }
+
+    /* Card hover effects */
+    @media (hover: hover) {
+      .luxury-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+    }
+
+    /* Form inputs */
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #c41e3a;
+      box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+    }
+
+    /* Password toggle button */
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #9ca3af;
+      transition: color 0.2s;
+      z-index: 10;
+    }
+
+    .password-toggle:hover {
+      color: #c41e3a;
+    }
+
+    .password-input-container {
+      position: relative;
+    }
+
+    /* Mobile bottom nav */
+    @media (max-width: 767px) {
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #e5e7eb;
+        z-index: 45;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .mobile-bottom-spacer {
+        height: 80px;
+      }
+    }
+
+    /* Checkout steps */
+    .step-indicator {
+      transition: all 0.3s ease;
+    }
+    .step-indicator.active {
+      background: #000000;
+      color: white;
+    }
+    .step-indicator.completed {
+      background: #25d366;
+      color: white;
+    }
+
+    /* Owner Notification Badge */
+    .notification-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      background: #ef4444;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Admin Panel Styles */
+    .admin-panel {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: white;
+      z-index: 100;
+      transition: right 0.3s ease;
+      box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+      overflow-y: auto;
+    }
+    .admin-panel.active {
+      right: 0;
+    }
+
+    .luxury-card {
+      position: relative;
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.2);
+    }
+
+    .luxury-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 2px solid transparent;
+      transition: border-color 0.3s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .luxury-card:hover::before {
+      border-color: #c41e3a;
+    }
+
+    /* Order Status Badges */
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-processing { background: #dbeafe; color: #1e40af; }
+    .status-shipped { background: #c7e6c7; color: #166534; }
+    .status-delivered { background: #10b981; color: white; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+
+    /* Tracking Timeline */
+    .timeline-step {
+      position: relative;
+      flex: 1;
+    }
+    .timeline-step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #e5e7eb;
+      transform: translateX(0);
+    }
+    .timeline-step.completed:not(:last-child)::before {
+      background: #10b981;
+    }
+
+    /* Delete button animation */
+    .delete-btn {
+      transition: all 0.3s ease;
+    }
+    .delete-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Mobile modal bottom spacing fix */
+    @media (max-width: 767px) {
+      .modal-scroll {
+        max-height: calc(90vh - 80px) !important;
+        padding-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-brand-charcoal bg-brand-offwhite antialiased">
+  <!-- WhatsApp Float Button -->
+  
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 bg-brand-navy text-brand-gold border-b border-gray-800 transition-all duration-300" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 md:h-20">
+        <!-- Logo -->
+        <div class="flex-shrink-0 cursor-pointer" onclick="router('home')">
+          <h1 class="flex items-center">
+            <img src="modalogo2.jpeg" alt="Moda Wrld Logo" class="h-16 md:h-20 w-auto object-contain transition duration-300" />
+          </h1>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 items-center">
+          <a onclick="router('home')" class="text-sm uppercase tracking-widest text-brand-gold hover:text-brand-offwhite cursor-pointer transition-colors">Home</a>
+          <a onclick="filterCategory('all')" class="text-sm uppercase tracking-widest text-brand-gold hover:text-brand-offwhite cursor-pointer transition-colors">Shop</a>
+          <a onclick="router('about')" class="text-sm uppercase tracking-widest text-brand-gold hover:text-brand-offwhite cursor-pointer transition-colors">Story</a>
+          <a onclick="router('contact')" class="text-sm uppercase tracking-widest text-brand-gold hover:text-brand-offwhite cursor-pointer transition-colors">Contact</a>
+        </div>
+
+        <!-- Icons -->
+        <div class="flex items-center space-x-4 md:space-x-6 relative">
+          <button onclick="toggleCart()" class="text-brand-gold hover:text-brand-offwhite transition-colors relative">
+            <i class="fa-solid fa-bag-shopping text-xl"></i>
+            <span id="cart-count" class="absolute -top-2 -right-2 bg-brand-gold text-brand-navy text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center opacity-0 transition-opacity">0</span>
+          </button>
+
+          <!-- Account Button with Dropdown -->
+          <div class="relative">
+            <button onclick="toggleAccountDropdown(event)" class="text-brand-gold hover:text-brand-offwhite transition-colors relative" id="account-btn">
+              <i class="fa-regular fa-user text-xl"></i>
+              <span id="admin-badge" class="notification-badge hidden">!</span>
+            </button>
+
+            <!-- Desktop Dropdown -->
+            <div id="account-dropdown" class="hidden">
+              <div id="account-dropdown-content"></div>
+            </div>
+          </div>
+
+          <button class="md:hidden text-2xl text-brand-gold hover:text-brand-offwhite" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white">
+      <div class="px-4 py-2 space-y-1">
+        <a onclick="router('home'); toggleMobileMenu();" class="block px-3 py-3 text-base font-medium hover:bg-gray-50 border-b border-gray-100 rounded">Home</a>
+        <a onclick="filterCategory('all'); toggleMobileMenu();" class="block px-3 py-3 text-base font-medium hover:bg-gray-50 border-b border-gray-100 rounded">Shop All</a>
+        <a onclick="router('about'); toggleMobileMenu();" class="block px-3 py-3 text-base font-medium hover:bg-gray-50 border-b border-gray-100 rounded">Our Story</a>
+        <a onclick="router('contact'); toggleMobileMenu();" class="block px-3 py-3 text-base font-medium hover:bg-gray-50 border-b border-gray-100 rounded">Contact</a>
+        <div id="mobile-auth-section" class="pt-4 pb-2"></div>
+        <div class="pt-4 border-t border-gray-200 mt-4">
+          <button onclick="showOwnerLogin()" class="w-full text-left px-3 py-3 text-sm text-gray-500 hover:bg-gray-50 rounded flex items-center gap-2">
+            <i class="fa-solid fa-lock"></i> Store Owner Access
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app" class="pt-16 md:pt-20 min-h-screen pb-20 md:pb-0"></main>
+
+  <!-- Mobile Bottom Navigation -->
+   <div class="mobile-bottom-nav md:hidden" id="bottom-nav">
+    <div class="flex justify-around items-center h-16">
+      <button onclick="router('home')" class="flex flex-col items-center justify-center w-full h-full text-brand-navy" id="nav-home">
+        <i class="fa-solid fa-home text-lg mb-1"></i>
+        <span class="text-[10px] uppercase tracking-wider">Home</span>
+      </button>
+      <button onclick="filterCategory('all')" class="flex flex-col items-center justify-center w-full h-full text-gray-400" id="nav-shop">
+        <i class="fa-solid fa-shop text-lg mb-1"></i>
+        <span class="text-[10px] uppercase tracking-wider">Shop</span>
+      </button>
+      <button onclick="toggleCart()" class="flex flex-col items-center justify-center w-full h-full text-gray-400 relative" id="nav-cart">
+        <i class="fa-solid fa-bag-shopping text-lg mb-1"></i>
+        <span class="text-[10px] uppercase tracking-wider">Cart</span>
+        <span id="mobile-cart-badge" class="absolute top-2 right-6 w-2 h-2 bg-brand-gold rounded-full hidden"></span>
+      </button>
+      <button onclick="toggleAccountMenu()" class="flex flex-col items-center justify-center w-full h-full text-gray-400" id="nav-account">
+        <i class="fa-regular fa-user text-lg mb-1"></i>
+        <span class="text-[10px] uppercase tracking-wider">Account</span>
+      </button>
+    </div>
+  </div>
+  
+
+  <!-- Shopping Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform translate-x-full duration-300 flex flex-col" id="cart-panel">
+      <div class="p-4 md:p-6 border-b border-gray-100 flex justify-between items-center bg-brand-navy text-brand-offwhite">
+        <h2 class="font-serif text-xl md:text-2xl">Your Cart</h2>
+        <button onclick="toggleCart()" class="hover:text-brand-gold transition-colors p-2">
+          <i class="fa-solid fa-xmark text-2xl"></i>
+        </button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4"></div>
+      <div class="p-4 md:p-6 border-t border-gray-100 bg-gray-50 mobile-safe-bottom">
+        <div class="flex justify-between mb-4 text-lg font-bold">
+          <span>Total</span>
+          <span id="cart-total">₦0.00</span>
+        </div>
+        <button onclick="openCheckoutModal()" class="w-full bg-brand-navy text-brand-offwhite py-3 md:py-4 font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 rounded-sm touch-manipulation">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+    <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl animate-slide-up modal-scroll pb-16 md:pb-0">
+      <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+
+      <div class="p-6 md:p-8">
+        <!-- Progress Steps -->
+        <div class="flex items-center justify-center mb-8">
+          <div class="flex items-center space-x-2 md:space-x-4">
+            <div class="step-indicator active w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" id="step-1-indicator">1</div>
+            <div class="w-8 md:w-12 h-1 bg-gray-200" id="step-line-1"></div>
+            <div class="step-indicator w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-bold text-gray-500" id="step-2-indicator">2</div>
+            <div class="w-8 md:w-12 h-1 bg-gray-200" id="step-line-2"></div>
+            <div class="step-indicator w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-bold text-gray-500" id="step-3-indicator">3</div>
+          </div>
+        </div>
+
+        <!-- Step 1: Customer Details -->
+        <div id="checkout-step-1" class="checkout-step">
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-6">Customer Details</h2>
+          <form onsubmit="proceedToStep2(event)" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">First Name *</label>
+                <input type="text" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Last Name *</label>
+                <input type="text" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email Address *</label>
+              <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Phone Number *</label>
+              <input type="tel" name="phone" required placeholder="+234 801 234 5678" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Delivery Address *</label>
+              <textarea name="address" rows="2" required placeholder="Street address" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold"></textarea>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">City *</label>
+                <input type="text" name="city" id="delivery-city" required onchange="calculateDeliveryFee()" placeholder="e.g., Lagos, Ibadan, Ado Ekiti" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">State *</label>
+                <select name="state" id="delivery-state" required onchange="calculateDeliveryFee()" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+                  <option value="">Select State</option>
+                  <option value="Lagos">Lagos</option>
+                  <option value="Oyo">Oyo (Ibadan)</option>
+                  <option value="Ogun">Ogun</option>
+                  <option value="Ekiti">Ekiti (ABUAD)</option>
+                  <option value="Osun">Osun</option>
+                  <option value="Ondo">Ondo</option>
+                  <option value="Abuja">Abuja (FCT)</option>
+                  <option value="Rivers">Rivers</option>
+                  <option value="Kano">Kano</option>
+                  <option value="Other">Other State</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Update this section in the checkout modal -->
+            <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Delivery Location Type</label>
+            <div class="flex flex-wrap items-center gap-4 mt-2">
+                <label class="flex items-center gap-2">
+                <input type="radio" name="locationType" value="abuad" onchange="calculateDeliveryFee()" class="w-4 h-4 text-brand-navy">
+                <span class="text-sm">ABUAD Campus (₦3,000)</span>
+                </label>
+                <label class="flex items-center gap-2">
+                <input type="radio" name="locationType" value="lagos" onchange="calculateDeliveryFee()" class="w-4 h-4 text-brand-navy">
+                <span class="text-sm">Lagos/Ibadan (₦5,000)</span>
+                </label>
+                <label class="flex items-center gap-2">
+                <input type="radio" name="locationType" value="other" onchange="calculateDeliveryFee()" class="w-4 h-4 text-brand-navy" checked>
+                <span class="text-sm">Other States (₦8,000)</span>
+                </label>
+            </div>
+            </div>
+
+            <!-- Delivery Fee Summary -->
+            <div class="bg-gray-50 p-4 rounded-lg mt-4">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-600">Subtotal</span>
+                <span class="font-bold" id="checkout-subtotal">₦0.00</span>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-600">Delivery Fee</span>
+                <span class="font-bold" id="checkout-delivery">₦0.00</span>
+              </div>
+              <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+                <span class="font-bold text-lg">Total</span>
+                <span class="font-bold text-xl text-brand-navy" id="checkout-total">₦0.00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 mt-4">
+              <input type="checkbox" id="save-details" class="w-4 h-4 text-brand-navy rounded focus:ring-brand-gold" />
+              <label for="save-details" class="text-sm text-gray-600">Save these details for next time</label>
+            </div>
+
+            <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all mt-6">
+              Continue to Payment
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Method -->
+        <div id="checkout-step-2" class="checkout-step hidden">
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2"> Payment Method</h2>
+          <p class="text-gray-500 text-sm mb-6"> preferred payment option trusted and reliable</p>
+
+          <div class="space-y-3 mb-6">
+            <div class="payment-method p-4 rounded-lg border border-gray-200 cursor-pointer flex items-center gap-4" onclick="selectPaymentMethod('paystack')" id="method-paystack">
+              <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600">
+                <i class="fa-solid fa-credit-card text-xl"></i>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-bold text-brand-navy">Pay with Card/Bank</h3>
+                <p class="text-xs text-gray-500">Visa, Mastercard, Verve, Bank Transfer</p>
+              </div>
+              <div class="w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center check-circle">
+                <div class="w-3 h-3 rounded-full bg-brand-navy hidden check-fill"></div>
+              </div>
+            </div>
+
+
+            
+          </div>
+
+          <div class="bg-gray-50 p-4 rounded-lg mb-6">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">Subtotal</span>
+              <span class="font-bold" id="payment-subtotal">₦0.00</span>
+            </div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-gray-600">Delivery Fee</span>
+              <span class="font-bold" id="payment-delivery">Free</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+              <span class="font-bold text-lg">Total</span>
+              <span class="font-bold text-xl text-brand-navy" id="payment-total">₦0.00</span>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="goToStep(1)" class="flex-1 border border-gray-300 text-gray-700 py-3 rounded-lg font-bold uppercase tracking-wider hover:bg-gray-50 transition-all">Back</button>
+            <button onclick="proceedToStep3()" class="flex-1 bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-brand-navy transition-all">Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Payment Confirmation -->
+        <div id="checkout-step-3" class="checkout-step hidden">
+          <div class="text-center mb-6">
+            <div class="w-16 h-16 bg-brand-navy rounded-full flex items-center justify-center text-brand-gold text-2xl mx-auto mb-4">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Complete Payment</h2>
+            <p class="text-gray-500 text-sm">You're about to pay <span class="font-bold text-brand-navy" id="final-amount">₦0.00</span></p>
+          </div>
+
+          <div id="payment-processing" class="hidden">
+            <div class="flex flex-col items-center justify-center py-8">
+              <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-navy mb-4"></div>
+              <p class="text-gray-600">Processing your payment...</p>
+            </div>
+          </div>
+
+          <div id="payment-form-container"></div>
+
+          <div class="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+            <p class="text-xs text-yellow-800 text-center"><i class="fa-solid fa-shield-halved mr-2"></i> Your payment is secured with 256-bit SSL encryption</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAuthModal()"></div>
+    <div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto relative shadow-2xl animate-slide-up modal-scroll pb-16 md:pb-0">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div id="auth-content" class="p-6 md:p-8"></div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal (NEW) -->
+  <div id="forgot-modal" class="fixed inset-0 z-[75] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeForgotModal()"></div>
+    <div class="bg-white rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto relative shadow-2xl animate-slide-up modal-scroll pb-16 md:pb-0">
+      <button onclick="closeForgotModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div id="forgot-content" class="p-6 md:p-8"></div>
+    </div>
+  </div>
+
+  <!-- Owner Login Modal -->
+  <div id="owner-modal" class="fixed inset-0 z-[80] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeOwnerModal()"></div>
+    <div class="bg-white rounded-lg max-w-md w-full relative shadow-2xl animate-slide-up modal-scroll pb-16 md:pb-0">
+      <button onclick="closeOwnerModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="p-6 md:p-8">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-brand-navy rounded-full flex items-center justify-center text-brand-gold mx-auto mb-4">
+            <i class="fa-solid fa-lock text-2xl"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Store Owner Access</h2>
+          <p class="text-sm text-gray-500">View and manage orders</p>
+        </div>
+        <form onsubmit="handleOwnerLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Owner PIN</label>
+            <input type="password" name="ownerPin" required placeholder="Enter owner PIN" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold text-center text-2xl tracking-widest" />
+          </div>
+          <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">Access Dashboard</button>
+        </form>
+        <!-- <p class="text-center mt-4 text-xs text-gray-500">Default PIN: 1234</p> -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Dashboard Panel -->
+  <!-- Owner Dashboard Panel -->
+<div id="owner-dashboard" class="admin-panel">
+  <div class="h-full flex flex-col">
+    <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-brand-navy text-brand-offwhite">
+      <div>
+        <h2 class="font-serif text-xl font-bold">Owner Dashboard</h2>
+        <p class="text-xs text-gray-300">Order Management</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="showClearDeliveredOrdersModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors" title="Clear delivered orders">
+          <i class="fa-solid fa-check-double"></i>
+        </button>
+        <!-- ADD THIS NEW BUTTON FOR CLEARING NOTIFICATIONS -->
+        <button onclick="showClearAllNotificationsModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors" title="Clear all notifications">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button onclick="closeOwnerDashboard()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex border-b border-gray-200">
+      <button onclick="showOwnerOrders()" class="flex-1 py-3 font-bold text-sm border-b-2 border-brand-navy" id="owner-orders-tab">Orders</button>
+      <button onclick="showOwnerNotifications()" class="flex-1 py-3 font-bold text-sm text-gray-500" id="owner-notifications-tab">Notifications</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4" id="owner-dashboard-content">
+      <!-- Content injected here -->
+    </div>
+  </div>
+</div>
+
+  <!-- Order Tracking Modal (with delete button for delivered orders) -->
+  <div id="order-tracking-modal" class="fixed inset-0 z-[90] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeOrderTrackingModal()"></div>
+    <div class="bg-white rounded-lg max-w-md w-full relative shadow-2xl animate-slide-up modal-scroll pb-16 md:pb-0">
+      <button onclick="closeOrderTrackingModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-colors">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="p-6">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-brand-navy rounded-full flex items-center justify-center text-brand-gold mx-auto mb-4">
+            <i class="fa-solid fa-truck-fast text-2xl"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Track Your Order</h2>
+          <p class="text-sm text-gray-500" id="tracking-order-id">Order #</p>
+        </div>
+
+        <!-- Tracking Timeline -->
+        <div class="mb-6" id="tracking-timeline"></div>
+
+        <!-- Delivery Status -->
+        <div class="bg-gray-50 p-4 rounded-lg mb-4" id="delivery-info"></div>
+
+        <!-- Owner Actions -->
+        <div id="owner-tracking-actions" class="hidden border-t border-gray-200 pt-4 mt-4">
+          <h3 class="font-bold text-brand-navy mb-3">Owner Actions</h3>
+          <div class="space-y-2">
+            <button onclick="updateOrderStatus(currentTrackingOrderId, 'shipped')" class="w-full bg-purple-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-purple-700 transition-colors">
+              <i class="fa-solid fa-truck mr-2"></i>Mark as Shipped
+            </button>
+            <button onclick="showDeliveryConfirmation()" class="w-full bg-green-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-green-700 transition-colors">
+              <i class="fa-solid fa-check-circle mr-2"></i>Mark as Delivered
+            </button>
+            <button onclick="showCancelConfirmation(currentTrackingOrderId)" class="w-full bg-red-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-700 transition-colors">
+              <i class="fa-solid fa-ban mr-2"></i>Cancel Order
+            </button>
+          </div>
+        </div>
+
+        <!-- Customer Actions (including delete for delivered) -->
+        <div class="flex gap-2 mt-4">
+          <button onclick="closeOrderTrackingModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm hover:bg-gray-50">Close</button>
+          <a href="#" id="tracking-whatsapp-btn" target="_blank" class="flex-1 bg-brand-whatsapp text-white py-2 rounded-lg font-bold text-sm flex items-center justify-center gap-2 hover:bg-opacity-90">
+            <i class="fa-brands fa-whatsapp"></i> Support
+          </a>
+        </div>
+        <!-- Delete button for delivered orders (appears only if delivered) -->
+        <div id="tracking-delete-container" class="mt-3 hidden">
+          <button onclick="showCustomerDeleteConfirmation(currentTrackingOrderId)" class="w-full bg-red-50 text-red-600 border border-red-200 py-2 rounded-lg font-bold text-sm hover:bg-red-100 transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-trash-can"></i> Remove from history
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delivery Confirmation Modal -->
+  <div id="delivery-confirmation-modal" class="fixed inset-0 z-[95] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDeliveryConfirmationModal()"></div>
+    <div class="bg-white rounded-lg max-w-sm w-full relative shadow-2xl animate-slide-up">
+      <div class="p-6 text-center">
+        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 mx-auto mb-4">
+          <i class="fa-solid fa-check-circle text-3xl"></i>
+        </div>
+        <h2 class="font-serif text-xl font-bold text-brand-navy mb-2">Confirm Delivery</h2>
+        <p class="text-sm text-gray-600 mb-6">Has this order been successfully delivered?</p>
+        
+        <div class="flex gap-3">
+          <button onclick="closeDeliveryConfirmationModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm">Cancel</button>
+          <button onclick="confirmDelivery()" class="flex-1 bg-green-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-green-700">Yes, Delivered</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Order Confirmation Modal -->
+  <div id="cancel-order-modal" class="fixed inset-0 z-[95] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCancelOrderModal()"></div>
+    <div class="bg-white rounded-lg max-w-sm w-full relative shadow-2xl animate-slide-up">
+      <div class="p-6 text-center">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
+          <i class="fa-solid fa-ban text-3xl"></i>
+        </div>
+        <h2 class="font-serif text-xl font-bold text-brand-navy mb-2">Cancel Order</h2>
+        <p class="text-sm text-gray-600 mb-6">Are you sure you want to cancel this order? This action cannot be undone.</p>
+        
+        <div class="flex gap-3">
+          <button onclick="closeCancelOrderModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm">No, Keep It</button>
+          <button onclick="confirmCancelOrder()" class="flex-1 bg-red-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-700">Yes, Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Order Confirmation Modal (for owner cancelled orders) -->
+  <div id="delete-order-modal" class="fixed inset-0 z-[95] hidden flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDeleteOrderModal()"></div>
+    <div class="bg-white rounded-lg max-w-sm w-full relative shadow-2xl animate-slide-up">
+      <div class="p-6 text-center">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
+          <i class="fa-solid fa-trash text-3xl"></i>
+        </div>
+        <h2 class="font-serif text-xl font-bold text-brand-navy mb-2">Delete Cancelled Order</h2>
+        <p class="text-sm text-gray-600 mb-6">Are you sure you want to permanently delete this cancelled order? This action cannot be undone.</p>
+        
+        <div class="flex gap-3">
+          <button onclick="closeDeleteOrderModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm">Cancel</button>
+          <button onclick="confirmDeleteOrder()" class="flex-1 bg-red-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-700">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Delete Delivered Order Confirmation Modal -->
+  <!-- Delete Order Confirmation Modal (for owner) -->
+<div id="delete-order-modal" class="fixed inset-0 z-[95] hidden flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDeleteOrderModal()"></div>
+  <div class="bg-white rounded-lg max-w-sm w-full relative shadow-2xl animate-slide-up">
+    <div class="p-6 text-center">
+      <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
+        <i class="fa-solid fa-trash text-3xl"></i>
+      </div>
+      <h2 class="font-serif text-xl font-bold text-brand-navy mb-2">Delete Order</h2>
+      <p class="text-sm text-gray-600 mb-6">Are you sure you want to permanently delete this order? This action cannot be undone.</p>
+      
+      <div class="flex gap-3">
+        <button onclick="closeDeleteOrderModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm">Cancel</button>
+        <button onclick="confirmDeleteOrder()" class="flex-1 bg-red-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-700">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+ <!-- Clear All Notifications Confirmation Modal -->
+<div id="clear-all-notifications-modal" class="fixed inset-0 z-[95] hidden flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeClearAllNotificationsModal()"></div>
+  <div class="bg-white rounded-lg max-w-sm w-full relative shadow-2xl animate-slide-up">
+    <div class="p-6 text-center">
+      <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-red-600 mx-auto mb-4">
+        <i class="fa-solid fa-trash-can text-3xl"></i>
+      </div>
+      <h2 class="font-serif text-xl font-bold text-brand-navy mb-2">Clear All Notifications</h2>
+      <p class="text-sm text-gray-600 mb-6">Are you sure you want to permanently delete all notifications? This action cannot be undone.</p>
+      
+      <div class="flex gap-3">
+        <button onclick="closeClearAllNotificationsModal()" class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg font-bold text-sm hover:bg-gray-50 transition-colors">
+          Cancel
+        </button>
+        <button onclick="confirmClearAllNotifications()" class="flex-1 bg-red-600 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-700 transition-colors">
+          Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Product Modal -->
+  <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-end md:items-center justify-center md:p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="bg-white rounded-t-2xl md:rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto relative shadow-2xl animate-slide-up md:animate-fade-in modal-scroll pb-16 md:pb-0">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors shadow-lg">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div id="modal-content" class="grid md:grid-cols-2 gap-0"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="bg-brand-navy text-brand-offwhite px-6 py-4 rounded-lg shadow-2xl transition-all duration-300 flex items-center gap-3">
+    <i class="fa-solid fa-check-circle text-brand-gold text-lg"></i>
+    <span id="toast-message" class="text-sm md:text-base font-medium"></span>
+  </div>
+
+  <!-- Hidden wishlist count element -->
+  <span id="wishlist-count" class="hidden"></span>
+
+  <!-- Footer -->
+  <footer class="bg-brand-navy text-brand-offwhite pt-12 md:pt-16 pb-24 md:pb-8 mt-12 md:mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <h3 class="font-serif text-2xl font-bold mb-4 text-brand-gold">MODA WRLD</h3>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">Redefining luxury streetwear with exclusivity and swag.</p>
+          <div class="flex space-x-3">
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-navy transition-all text-sm"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-navy transition-all text-sm"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="https://wa.me/2349078859896" target="_blank" class="w-8 h-8 rounded-full bg-brand-whatsapp flex items-center justify-center hover:scale-110 transition-all text-sm"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-widest mb-4 text-xs md:text-sm">Shop</h4>
+          <ul class="space-y-2 text-gray-300 text-xs md:text-sm">
+            <li><a href="#" onclick="filterCategory('LH4H')" class="hover:text-brand-gold transition-colors">LH4H</a></li>
+            <li><a href="#" onclick="filterCategory('Vengeance Arc.26')" class="hover:text-brand-gold transition-colors">Vengeance arc.26</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-widest mb-4 text-xs md:text-sm">Support</h4>
+          <ul class="space-y-2 text-gray-300 text-xs md:text-sm">
+            <li><a href="#" onclick="router('contact')" class="hover:text-brand-gold transition-colors">Contact Us</a></li>
+            <li><a href="https://wa.me/2349078859896?text=Hi%20Moda%20Wrld,%20I%20need%20help" target="_blank" class="hover:text-brand-gold transition-colors">WhatsApp Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold uppercase tracking-widest mb-4 text-xs md:text-sm">Contact</h4>
+          <a href="https://wa.me/2349078859896?text=Hi%20Moda%20Wrld,%20I'm%20interested%20in%20your%20products" target="_blank" class="inline-flex items-center gap-2 bg-brand-whatsapp px-3 py-2 rounded text-xs font-bold hover:scale-105 transition-transform w-full justify-center md:justify-start mb-2">
+            <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp
+          </a>
+          <p class="text-xs text-gray-400 mt-2">Fast response guaranteed</p>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 md:pt-8 text-center text-gray-400 text-xs">
+        <p>&copy; 2024 Moda Wrld. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- CONFIGURATION ---
+    const CONFIG = {
+      paystack: {
+        publicKey: "pk_live_b16889dbfcb36d563de40962373f25906f47a542",
+        enabled: true,
+      },
+      whatsapp: {
+        number: "2349078859896",
+        enabled: true,
+      },
+      owner: {
+        pin: "2233", // updated owner PIN
+        email: "owner@modawrld.com",
+      },
+      delivery: {
+        freeLocations: [], // no longer free
+        lagosIbadanFee: 5000,
+        abuadFee: 3000,    // new fee for ABUAD
+        standardFee: 8000,
+      }
+    };
+
+    // --- DATA STORE ---
+    const products = [
+      {
+        id: 1,
+        name: "MODA.EXE LONGSLEEVE",
+        price: 35000,
+        category: "Vengeance Arc.26",
+        image: "Product-one.jpeg",
+        description: "MODA.exe long sleeves feature \"Moda 2026\" in bold black, white, and red, with \"modawrld\" in cursive on the sleeve. It’s a sleek mix of tech and street style.",
+        inStock: true,
+        badge: "Best Seller",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 2,
+        name: "DUAL REALITY TEE",
+        price: 27000,
+        category: "Vengeance Arc.26",
+        image: "Product-two.jpeg",
+        description: "Oversized fit, fleece-lined interior. The ultimate luxury comfort piece.",
+        inStock: true,
+        badge: "New",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 3,
+        name: "MODA BLACK NAIJA TEE",
+        price: 25000,
+        category: "LH4H",
+        image: "Product-three.jpeg",
+        description: "MODA BLACK NAIJA TEE all about that hustle—from your roots to the block—with mad pride and killer swag. ",
+        inStock: true,
+        badge: "New",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 4,
+        name: "MODA Bloody NAIJA TEE",
+        price: 25000,
+        category: "LH4H",
+        image: "Product-four.jpeg",
+        description: "MODA BLOODY NAIJA TEE is a tribute to the sacrifice and blood that built the Naija spirit.",
+        inStock: true,
+        badge: "Best Seller",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 5,
+        name: "MODA WHITE NAIJA TEE",
+        price: 25000,
+        category: "LH4H",
+        image: "Product-five.jpeg",
+        description: "MODA WHITE NAIJA TEE all about that hustle—from your roots to the block—with mad pride and killer swag.",
+        inStock: true,
+        badge: "New",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 6,
+        name: "MODA HERITAGE 61 SHORT",
+        price: 30000,
+        category: "Vengeance Arc.26",
+        image: "Product-six.jpeg",
+        description: "MODA HERITAGE 61 shorts pay homage to the legacy of the 61 frat —where loyalty, strength, and brotherhood run deep.",
+        inStock: true,
+        badge: "New",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+      {
+        id: 7,
+        name: "MODA BABY LONGSLEEVE",
+        price: 24000,
+        category: "Vengeance Arc.26",
+        image: "Product-seven.jpeg",
+        description: "Bold meets Boujee, period",
+        inStock: true,
+        badge: "Limited",
+        sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+      },
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let cart = JSON.parse(localStorage.getItem("moda_cart")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("moda_wishlist")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("moda_user")) || null;
+    let currentCategory = "all";
+    let checkoutData = { customer: null, paymentMethod: null, deliveryFee: 0 };
+    let isOwnerLoggedIn = false;
+    let currentSelectedSize = "";
+    let currentTrackingOrderId = null;
+    let currentDeleteOrderId = null;          // for owner delete
+    let currentCustomerDeleteOrderId = null;   // for customer delete
+
+    // --- INITIALIZATION ---
+    document.addEventListener("DOMContentLoaded", () => {
+      checkAuth();
+      router("home");
+      updateCartUI();
+      updateWishlistUI();
+      updateOwnerBadge();
+    });
+
+    // --- DELIVERY FEE CALCULATION (UPDATED: ABUAD now ₦3,000) ---
+    // --- DELIVERY FEE CALCULATION ---
+function calculateDeliveryFee() {
+  const city = document.getElementById('delivery-city')?.value.toLowerCase() || "";
+  const state = document.getElementById('delivery-state')?.value || "";
+  
+  const locationRadios = document.querySelectorAll('input[name="locationType"]');
+  let selectedLocation = "other";
+  
+  for (let radio of locationRadios) {
+    if (radio.checked) {
+      selectedLocation = radio.value;
+      break;
+    }
+  }
+
+  let deliveryFee = CONFIG.delivery.standardFee; // Default to 8000 (other states)
+
+  // Check for ABUAD (₦3,000)
+  if (selectedLocation === 'abuad' || 
+      city.includes('abuad') || 
+      city.includes('afe babalola') || 
+      state === 'Ekiti') {
+    deliveryFee = CONFIG.delivery.abuadFee; // 3000
+  }
+  // Check for Lagos/Ibadan (₦5,000)
+  else if (selectedLocation === 'lagos' || 
+           state === 'Lagos' || 
+           state === 'Oyo' ||
+           city.includes('lagos') || 
+           city.includes('ibadan')) {
+    deliveryFee = CONFIG.delivery.lagosIbadanFee; // 5000
+  }
+  // Other states remain at 8000 (default)
+
+  checkoutData.deliveryFee = deliveryFee;
+  updateDeliveryDisplay();
+  
+  // Show toast notification with delivery fee
+  const feeMessage = deliveryFee === 3000 ? 'ABUAD delivery: ₦3,000' :
+                     deliveryFee === 5000 ? 'Lagos/Ibadan delivery: ₦5,000' :
+                     'Other states delivery: ₦8,000';
+  showToast(feeMessage);
+  
+  return deliveryFee;
+}
+
+        function updateDeliveryDisplay() {
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const deliveryFee = checkoutData?.deliveryFee || 0;
+    const total = subtotal + deliveryFee;
+
+    const subtotalEl = document.getElementById('checkout-subtotal');
+    const deliveryEl = document.getElementById('checkout-delivery');
+    const totalEl = document.getElementById('checkout-total');
+
+    if (subtotalEl) subtotalEl.innerText = '₦' + subtotal.toLocaleString();
+    if (deliveryEl) {
+        if (deliveryFee === 0) {
+        deliveryEl.innerText = 'Free';
+        } else {
+        deliveryEl.innerText = '₦' + deliveryFee.toLocaleString();
+        }
+    }
+    if (totalEl) totalEl.innerText = '₦' + total.toLocaleString();
+
+    updatePaymentSummary();
+    }
+
+    // --- NOTIFICATION SYSTEM ---
+    function notifyOwner(type, data) {
+      const notifications = JSON.parse(localStorage.getItem("moda_owner_notifications")) || [];
+      const notification = {
+        id: Date.now(),
+        type: type,
+        data: data,
+        timestamp: new Date().toISOString(),
+        read: false,
+      };
+      notifications.unshift(notification);
+      localStorage.setItem("moda_owner_notifications", JSON.stringify(notifications));
+      updateOwnerBadge();
+    }
+
+    function updateOwnerBadge() {
+      const notifications = JSON.parse(localStorage.getItem("moda_owner_notifications")) || [];
+      const unreadCount = notifications.filter((n) => !n.read).length;
+      const badge = document.getElementById("admin-badge");
+      if (badge) {
+        if (unreadCount > 0) {
+          badge.classList.remove("hidden");
+          badge.innerText = unreadCount > 9 ? "9+" : unreadCount;
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+    }
+
+    // --- AUTHENTICATION ---
+    function checkAuth() {
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const mobileAuthSection = document.getElementById("mobile-auth-section");
+      const dropdownContent = document.getElementById("account-dropdown-content");
+
+      if (currentUser) {
+        const userContent = `
+          <div class="p-4 border-b border-gray-100">
+            <p class="font-bold text-brand-navy">${currentUser.name}</p>
+            <p class="text-xs text-gray-500">${currentUser.email}</p>
+          </div>
+          <a onclick="router('orders'); toggleAccountDropdown();" class="block px-4 py-3 hover:bg-gray-50 text-sm flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-box text-gray-400"></i> My Orders
+          </a>
+          <a onclick="router('wishlist'); toggleAccountDropdown();" class="block px-4 py-3 hover:bg-gray-50 text-sm flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-heart text-gray-400"></i> Wishlist
+          </a>
+          <a onclick="router('profile'); toggleAccountDropdown();" class="block px-4 py-3 hover:bg-gray-50 text-sm flex items-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-user text-gray-400"></i> Profile
+          </a>
+          <div class="border-t border-gray-100">
+            <button onclick="logout(); toggleAccountDropdown();" class="w-full text-left px-4 py-3 hover:bg-gray-50 text-sm text-red-600 flex items-center gap-2">
+              <i class="fa-solid fa-sign-out-alt"></i> Logout
+            </button>
+          </div>
+        `;
+
+        if (dropdownContent) dropdownContent.innerHTML = userContent;
+        if (mobileAuthSection) {
+          mobileAuthSection.innerHTML = `
+            <div class="px-3 py-4 border-t border-gray-100">
+              <p class="text-sm font-bold text-brand-navy mb-1">Hello, ${currentUser.name}</p>
+              <p class="text-xs text-gray-500 mb-3">${currentUser.email}</p>
+              <button onclick="logout()" class="w-full bg-brand-navy text-brand-offwhite py-2 rounded text-sm font-bold">Logout</button>
+            </div>
+          `;
+        }
+      } else {
+        const guestContent = `
+          <div class="p-4">
+            <p class="text-sm text-gray-600 mb-3">Welcome to Moda Wrld</p>
+            <button onclick="openAuthModal('login'); toggleAccountDropdown();" class="w-full bg-brand-navy text-brand-offwhite py-2 rounded text-sm font-bold mb-2">Login</button>
+            <button onclick="openAuthModal('register'); toggleAccountDropdown();" class="w-full border border-brand-navy text-brand-navy py-2 rounded text-sm font-bold">Register</button>
+          </div>
+        `;
+
+        if (dropdownContent) dropdownContent.innerHTML = guestContent;
+        if (mobileAuthSection) {
+          mobileAuthSection.innerHTML = `
+            <div class="px-3 py-4 space-y-2">
+              <button onclick="openAuthModal('login')" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded text-sm font-bold">Login</button>
+              <button onclick="openAuthModal('register')" class="w-full border border-brand-navy text-brand-navy py-3 rounded text-sm font-bold">Create Account</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function toggleAccountDropdown(event) {
+      if (event) event.stopPropagation();
+      const dropdown = document.getElementById("account-dropdown");
+      dropdown.classList.toggle("hidden");
+      dropdown.classList.toggle("active");
+    }
+
+    function closeAllDropdowns() {
+      document.getElementById("account-dropdown")?.classList.add("hidden");
+      document.getElementById("mobile-menu")?.classList.add("hidden");
+    }
+
+    document.addEventListener("click", (e) => {
+      const dropdown = document.getElementById("account-dropdown");
+      const accountBtn = document.getElementById("account-btn");
+      if (dropdown && !dropdown.contains(e.target) && !accountBtn.contains(e.target)) {
+        dropdown.classList.add("hidden");
+      }
+    });
+
+    // --- PASSWORD TOGGLE FUNCTIONS ---
+    function togglePasswordVisibility(inputId, buttonId) {
+      const input = document.getElementById(inputId);
+      const button = document.getElementById(buttonId);
+      const icon = button.querySelector('i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // --- FORGOT PASSWORD FUNCTIONS ---
+    function openForgotModal() {
+      const modal = document.getElementById("forgot-modal");
+      const content = document.getElementById("forgot-content");
+      content.innerHTML = `
+        <div class="text-center mb-6">
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Reset Password</h2>
+          <p class="text-sm text-gray-500">Enter your email to receive a reset code (simulated)</p>
+        </div>
+        <form onsubmit="handleForgotRequest(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label>
+            <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+          </div>
+          <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">
+            Send Reset Link
+          </button>
+        </form>
+        <p class="text-center mt-4 text-sm">
+          <button onclick="closeForgotModal(); openAuthModal('login')" class="text-brand-navy font-bold hover:underline">Back to Login</button>
+        </p>
+      `;
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeForgotModal() {
+      document.getElementById("forgot-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function handleForgotRequest(e) {
+      e.preventDefault();
+      const email = e.target.email.value;
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      const user = users.find(u => u.email === email);
+      if (!user) {
+        showToast("Email not registered");
+        return;
+      }
+      // Simulate sending reset code
+      document.getElementById("forgot-content").innerHTML = `
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-600 mx-auto mb-4">
+            <i class="fa-solid fa-envelope-open-text text-2xl"></i>
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Reset Code Sent</h2>
+          <p class="text-sm text-gray-600 mb-4">A code has been sent to ${email} (demo: use any 6 digits)</p>
+        </div>
+        <form onsubmit="handleResetPassword(event, '${email}')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Reset Code</label>
+            <input type="text" name="code" required placeholder="123456" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">New Password</label>
+            <div class="password-input-container">
+              <input type="password" name="password" id="reset-password" required minlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold pr-10">
+              <button type="button" onclick="togglePasswordVisibility('reset-password', 'toggle-reset-password')" id="toggle-reset-password" class="password-toggle">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">
+            Reset Password
+          </button>
+        </form>
+        <p class="text-center mt-4 text-sm">
+          <button onclick="closeForgotModal(); openAuthModal('login')" class="text-brand-navy font-bold hover:underline">Back to Login</button>
+        </p>
+      `;
+    }
+
+    function handleResetPassword(e, email) {
+      e.preventDefault();
+      const code = e.target.code.value;
+      if (!code.trim()) {
+        showToast("Please enter the reset code");
+        return;
+      }
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      const idx = users.findIndex(u => u.email === email);
+      if (idx === -1) {
+        showToast("User not found");
+        return;
+      }
+      users[idx].password = e.target.password.value;
+      localStorage.setItem("moda_users", JSON.stringify(users));
+      showToast("Password updated! Please login.");
+      closeForgotModal();
+      openAuthModal("login");
+    }
+
+    // --- OPEN AUTH MODAL (with Forgot Password link and password toggle) ---
+    function openAuthModal(type = "login") {
+      const modal = document.getElementById("auth-modal");
+      const content = document.getElementById("auth-content");
+      
+      if (type === "login") {
+        content.innerHTML = `
+          <div class="text-center mb-6">
+            <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Welcome Back</h2>
+            <p class="text-sm text-gray-500">Sign in to access your account</p>
+          </div>
+          <form onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label>
+              <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Password</label>
+              <div class="password-input-container">
+                <input type="password" name="password" id="login-password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold pr-10">
+                <button type="button" onclick="togglePasswordVisibility('login-password', 'toggle-login-password')" id="toggle-login-password" class="password-toggle">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">
+              Sign In
+            </button>
+          </form>
+          <div class="text-center mt-4">
+            <button onclick="openForgotModal()" class="text-sm text-brand-gold font-bold hover:underline">Forgot Password?</button>
+          </div>
+          <p class="text-center mt-4 text-sm text-gray-600">
+            Don't have an account? 
+            <button onclick="openAuthModal('register')" class="text-brand-navy font-bold hover:underline">Register</button>
+          </p>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="text-center mb-6">
+            <h2 class="font-serif text-2xl font-bold text-brand-navy mb-2">Create Account</h2>
+            <p class="text-sm text-gray-500">Join the Moda Wrld family</p>
+          </div>
+          <form onsubmit="handleRegister(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Full Name</label>
+              <input type="text" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label>
+              <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Phone</label>
+              <input type="tel" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Password</label>
+              <div class="password-input-container">
+                <input type="password" name="password" id="register-password" required minlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold pr-10">
+                <button type="button" onclick="togglePasswordVisibility('register-password', 'toggle-register-password')" id="toggle-register-password" class="password-toggle">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Confirm Password</label>
+              <div class="password-input-container">
+                <input type="password" name="confirmPassword" id="register-confirm-password" required minlength="6" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold pr-10">
+                <button type="button" onclick="togglePasswordVisibility('register-confirm-password', 'toggle-register-confirm-password')" id="toggle-register-confirm-password" class="password-toggle">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">
+              Create Account
+            </button>
+          </form>
+          <p class="text-center mt-4 text-sm text-gray-600">
+            Already have an account? 
+            <button onclick="openAuthModal('login')" class="text-brand-navy font-bold hover:underline">Sign In</button>
+          </p>
+        `;
+      }
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      const user = users.find(u => u.email === formData.get("email") && u.password === formData.get("password"));
+
+      if (user) {
+        currentUser = user;
+        localStorage.setItem("moda_user", JSON.stringify(user));
+        updateAuthUI();
+        closeAuthModal();
+        showToast(`Welcome back, ${user.name}!`);
+        router("home");
+      } else {
+        showToast("Invalid email or password");
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+
+      // Check if passwords match
+      const password = formData.get("password");
+      const confirmPassword = formData.get("confirmPassword");
+
+      if (password !== confirmPassword) {
+        showToast("Passwords do not match");
+        return;
+      }
+
+      const newUser = {
+        id: Date.now(),
+        name: formData.get("name"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        password: password,
+        createdAt: new Date().toISOString(),
+      };
+
+      let users = JSON.parse(localStorage.getItem("moda_users")) || [];
+
+      if (users.find((u) => u.email === newUser.email)) {
+        showToast("Email already registered");
+        return;
+      }
+
+      users.push(newUser);
+      localStorage.setItem("moda_users", JSON.stringify(users));
+
+      currentUser = newUser;
+      localStorage.setItem("moda_user", JSON.stringify(newUser));
+
+      updateAuthUI();
+      closeAuthModal();
+      showToast("Account created successfully!");
+      router("home");
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem("moda_user");
+      updateAuthUI();
+      showToast("Logged out successfully");
+      router("home");
+    }
+
+    function toggleAccountMenu() {
+      if (window.innerWidth < 768) {
+        if (currentUser) {
+          openAccountMobile();
+        } else {
+          openAuthModal("login");
+        }
+      } else {
+        toggleAccountDropdown();
+      }
+    }
+
+    function openAccountMobile() {
+      const app = document.getElementById("app");
+      app.innerHTML = `
+        <div class="px-4 py-6 animate-fade-in">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-16 h-16 bg-brand-navy rounded-full flex items-center justify-center text-brand-offwhite text-2xl font-bold">
+              ${currentUser.name.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <h2 class="font-serif text-xl font-bold text-brand-navy">${currentUser.name}</h2>
+              <p class="text-sm text-gray-500">${currentUser.email}</p>
+            </div>
+          </div>
+          
+          <div class="space-y-4">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+              <a onclick="router('orders')" class="flex items-center justify-between p-4 border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-box text-brand-navy"></i>
+                  <span class="font-medium">My Orders</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-sm"></i>
+              </a>
+              <a onclick="router('wishlist')" class="flex items-center justify-between p-4 border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-heart text-brand-navy"></i>
+                  <span class="font-medium">Wishlist</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-sm"></i>
+              </a>
+              <a onclick="router('profile')" class="flex items-center justify-between p-4 hover:bg-gray-50 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <i class="fa-solid fa-user text-brand-navy"></i>
+                  <span class="font-medium">Edit Profile</span>
+                </div>
+                <i class="fa-solid fa-chevron-right text-gray-400 text-sm"></i>
+              </a>
+            </div>
+            
+            <button onclick="logout()" class="w-full bg-red-50 text-red-600 py-4 rounded-lg font-bold border border-red-200 hover:bg-red-100 transition-colors">
+              Logout
+            </button>
+          </div>
+        </div>
+      `;
+      window.scrollTo(0, 0);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    // --- OWNER FUNCTIONS ---
+    function showOwnerLogin() {
+      document.getElementById("owner-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("owner-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    function handleOwnerLogin(e) {
+      e.preventDefault();
+      const pin = e.target.ownerPin.value;
+
+      if (pin === CONFIG.owner.pin) {
+        isOwnerLoggedIn = true;
+        closeOwnerModal();
+        openOwnerDashboard();
+        showToast("Welcome, Owner!");
+      } else {
+        showToast("Invalid PIN");
+      }
+    }
+
+    function openOwnerDashboard() {
+      document.getElementById("owner-dashboard").classList.add("active");
+      showOwnerOrders();
+    }
+
+    function closeOwnerDashboard() {
+      document.getElementById("owner-dashboard").classList.remove("active");
+    }
+
+    function showOwnerOrders() {
+  document.getElementById('owner-orders-tab').classList.add('border-b-2', 'border-brand-navy');
+  document.getElementById('owner-orders-tab').classList.remove('text-gray-500');
+  document.getElementById('owner-notifications-tab').classList.remove('border-b-2', 'border-brand-navy');
+  document.getElementById('owner-notifications-tab').classList.add('text-gray-500');
+
+  const container = document.getElementById("owner-dashboard-content");
+  const allOrders = getAllOrders();
+  
+  if (allOrders.length === 0) {
+    container.innerHTML = `
+      <div class="text-center text-gray-400 py-12">
+        <i class="fa-solid fa-box-open text-4xl mb-4"></i>
+        <p>No orders yet</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = allOrders.map(order => `
+    <div class="bg-white border border-gray-200 rounded-lg p-4 mb-4 hover:shadow-md transition-shadow relative">
+      <!-- Delete button for DELIVERED or CANCELLED orders -->
+      ${(order.status === 'delivered' || order.status === 'cancelled') ? `
+        <button onclick="showDeleteConfirmation('${order.id}')" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-2 delete-btn" title="Delete order">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      ` : ''}
+      
+      <div class="flex justify-between items-start mb-3">
+        <div>
+          <p class="text-xs text-gray-500">Order #${order.id}</p>
+          <p class="text-sm font-bold text-brand-navy">${new Date(order.date).toLocaleString()}</p>
+        </div>
+        <span class="status-badge ${getStatusClass(order.status)}">${order.status}</span>
+      </div>
+      
+      <div class="text-sm mb-3">
+        <p class="font-bold">${order.customerDetails?.firstName || 'Unknown'} ${order.customerDetails?.lastName || ''}</p>
+        <p class="text-gray-600">📞 ${order.customerDetails?.phone || 'No phone'}</p>
+        <p class="text-gray-600">📍 ${order.customerDetails?.address || 'No address'}, ${order.customerDetails?.city || ''}</p>
+      </div>
+
+      <div class="space-y-2 mb-3 bg-gray-50 p-3 rounded-lg">
+        ${order.items.map(item => `
+          <div class="flex justify-between text-sm">
+            <span>${item.name} x${item.quantity} ${item.size ? `(Size: ${item.size})` : ''}</span>
+            <span class="font-medium">₦${(item.price * item.quantity).toLocaleString()}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="border-t border-gray-100 pt-3">
+        <div class="flex justify-between text-sm mb-1">
+          <span>Subtotal:</span>
+          <span>₦${(order.subtotal || order.total).toLocaleString()}</span>
+        </div>
+        <div class="flex justify-between text-sm mb-1">
+          <span>Delivery:</span>
+          <span>${order.deliveryFee === 0 ? 'Free' : '₦' + (order.deliveryFee || 0).toLocaleString()}</span>
+        </div>
+        <div class="flex justify-between font-bold text-brand-navy">
+          <span>Total:</span>
+          <span>₦${order.total.toLocaleString()}</span>
+        </div>
+      </div>
+
+      <div class="mt-3 grid grid-cols-2 gap-2">
+        <button onclick="openOrderTracking('${order.id}')" class="bg-brand-navy text-white py-2 rounded text-xs font-bold flex items-center justify-center gap-1 hover:bg-opacity-90 transition-colors">
+          <i class="fa-solid fa-truck"></i> Track
+        </button>
+        <button onclick="contactCustomer('${order.id}')" class="bg-brand-whatsapp text-white py-2 rounded text-xs font-bold flex items-center justify-center gap-1 hover:bg-opacity-90 transition-colors">
+          <i class="fa-brands fa-whatsapp"></i> Contact
+        </button>
+      </div>
+      
+      <div class="mt-2">
+        <select onchange="updateOrderStatus('${order.id}', this.value)" class="w-full text-xs border rounded px-2 py-2 bg-gray-50">
+          <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>🟡 Pending</option>
+          <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>🔵 Processing</option>
+          <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>🟣 Shipped</option>
+          <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>✅ Delivered</option>
+          <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>❌ Cancelled</option>
+        </select>
+      </div>
+      
+      <!-- Show delete button again at bottom for delivered/cancelled orders -->
+      ${(order.status === 'delivered' || order.status === 'cancelled') ? `
+        <div class="mt-2">
+          <button onclick="showDeleteConfirmation('${order.id}')" class="w-full bg-red-50 text-red-600 border border-red-200 py-2 rounded text-xs font-bold hover:bg-red-100 transition-colors flex items-center justify-center gap-2">
+            <i class="fa-solid fa-trash-can"></i> Delete ${order.status === 'delivered' ? 'Delivered' : 'Cancelled'} Order
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+    function showOwnerNotifications() {
+  document.getElementById('owner-notifications-tab').classList.add('border-b-2', 'border-brand-navy');
+  document.getElementById('owner-notifications-tab').classList.remove('text-gray-500');
+  document.getElementById('owner-orders-tab').classList.remove('border-b-2', 'border-brand-navy');
+  document.getElementById('owner-orders-tab').classList.add('text-gray-500');
+
+  const container = document.getElementById("owner-dashboard-content");
+  const notifications = JSON.parse(localStorage.getItem("moda_owner_notifications")) || [];
+
+  if (notifications.length === 0) {
+    container.innerHTML = `
+      <div class="text-center text-gray-400 py-12">
+        <i class="fa-solid fa-bell text-4xl mb-4"></i>
+        <p>No notifications yet</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="mb-4 flex gap-2">
+      <button onclick="showClearAllNotificationsModal()" class="flex-1 bg-red-500 text-white py-2 rounded-lg font-bold text-sm hover:bg-red-600 transition-colors flex items-center justify-center gap-2">
+        <i class="fa-solid fa-trash-can"></i> Clear All Notifications
+      </button>
+      <button onclick="markAllNotificationsAsRead()" class="flex-1 bg-blue-500 text-white py-2 rounded-lg font-bold text-sm hover:bg-blue-600 transition-colors flex items-center justify-center gap-2">
+        <i class="fa-solid fa-check-double"></i> Mark All Read
+      </button>
+    </div>
+    ${notifications.map(notif => `
+      <div class="bg-white border border-gray-200 rounded-lg p-4 mb-3 ${notif.read ? 'opacity-60' : 'border-l-4 border-l-brand-gold'}">
+        <div class="flex justify-between items-start mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider ${getNotificationColor(notif.type)}">
+            ${notif.type.replace('_', ' ')}
+          </span>
+          <span class="text-xs text-gray-400">${formatTime(notif.timestamp)}</span>
+        </div>
+        <p class="text-sm text-gray-700 mb-2">${getNotificationPreview(notif)}</p>
+        <div class="flex gap-2">
+          <button onclick="markAsRead(${notif.id})" class="text-xs text-brand-navy font-bold hover:underline">
+            ${notif.read ? 'Mark unread' : 'Mark read'}
+          </button>
+          <button onclick="deleteNotification(${notif.id})" class="text-xs text-red-500 font-bold hover:underline">
+            Delete
+          </button>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+// Show clear all notifications modal
+function showClearAllNotificationsModal() {
+  document.getElementById("clear-all-notifications-modal").classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+// Close clear all notifications modal
+function closeClearAllNotificationsModal() {
+  document.getElementById("clear-all-notifications-modal").classList.add("hidden");
+  document.body.style.overflow = "auto";
+}
+
+function deleteNotification(notificationId) {
+  let notifications = JSON.parse(localStorage.getItem("moda_owner_notifications")) || [];
+  notifications = notifications.filter(n => n.id !== notificationId);
+  localStorage.setItem("moda_owner_notifications", JSON.stringify(notifications));
+  
+  // Update badge
+  updateOwnerBadge();
+  
+  // Refresh notifications view
+  if (document.getElementById("owner-notifications-tab").classList.contains("border-b-2")) {
+    showOwnerNotifications();
+  }
+  
+  showToast("Notification deleted");
+}
+
+// Confirm and clear all notifications
+function confirmClearAllNotifications() {
+  // Clear all notifications from localStorage
+  localStorage.removeItem("moda_owner_notifications");
+  
+  // Update the badge
+  updateOwnerBadge();
+  
+  // Refresh the notifications view if currently showing
+  if (document.getElementById("owner-dashboard").classList.contains("active")) {
+    const activeTab = document.getElementById("owner-notifications-tab");
+    if (activeTab.classList.contains("border-b-2")) {
+      showOwnerNotifications();
+    } else {
+      showOwnerOrders();
+    }
+  }
+  
+  // Close the modal
+  closeClearAllNotificationsModal();
+  
+  // Show success message
+  showToast("All notifications cleared successfully");
+}
+
+    function showClearDeliveredOrdersModal() {
+  if (confirm('Delete ALL delivered and cancelled orders? This action cannot be undone.')) {
+    const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+    
+    for (let user of users) {
+      const ordersKey = `moda_orders_${user.id}`;
+      let orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      
+      // Filter out delivered and cancelled orders
+      orders = orders.filter(o => o.status !== 'delivered' && o.status !== 'cancelled');
+      
+      localStorage.setItem(ordersKey, JSON.stringify(orders));
+    }
+    
+    showToast("All completed orders cleared");
+    showOwnerOrders();
+  }
+}
+
+    function closeClearNotificationsModal() {
+      document.getElementById("clear-notifications-modal").classList.add("hidden");
+    }
+
+    function confirmClearNotifications() {
+      localStorage.removeItem("moda_owner_notifications");
+      updateOwnerBadge();
+      showOwnerNotifications();
+      closeClearNotificationsModal();
+      showToast("All notifications cleared");
+    }
+
+    function getStatusClass(status) {
+      const classes = {
+        'pending': 'status-pending',
+        'processing': 'status-processing',
+        'shipped': 'status-shipped',
+        'delivered': 'status-delivered',
+        'cancelled': 'status-cancelled'
+      };
+      return classes[status] || 'bg-gray-100 text-gray-800';
+    }
+
+    function getNotificationColor(type) {
+      const colors = {
+        new_order: "text-green-600",
+        whatsapp_order: "text-brand-whatsapp",
+        stock_inquiry: "text-orange-500",
+      };
+      return colors[type] || "text-gray-600";
+    }
+
+    function getNotificationPreview(notif) {
+      switch (notif.type) {
+        case "new_order":
+          return `🆕 Order #${notif.data.orderId} - ₦${notif.data.total.toLocaleString()}`;
+        case "whatsapp_order":
+          return `💬 ${notif.data.customerName} - ₦${notif.data.total.toLocaleString()}`;
+        case "stock_inquiry":
+          return `❓ Inquiry: ${notif.data.productName}`;
+        default:
+          return "New activity";
+      }
+    }
+
+    function formatTime(timestamp) {
+      const date = new Date(timestamp);
+      const now = new Date();
+      const diff = Math.floor((now - date) / 1000);
+
+      if (diff < 60) return "Just now";
+      if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+      return date.toLocaleDateString();
+    }
+
+    function markAsRead(id) {
+      const notifications = JSON.parse(localStorage.getItem("moda_owner_notifications")) || [];
+      const notif = notifications.find(n => n.id === id);
+      if (notif) {
+        notif.read = !notif.read;
+        localStorage.setItem("moda_owner_notifications", JSON.stringify(notifications));
+        showOwnerNotifications();
+        updateOwnerBadge();
+      }
+    }
+
+    function getAllOrders() {
+      const allOrders = [];
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      users.forEach(user => {
+        const userOrders = JSON.parse(localStorage.getItem(`moda_orders_${user.id}`)) || [];
+        allOrders.push(...userOrders);
+      });
+      return allOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
+    }
+
+    function contactCustomer(orderId) {
+      const order = getOrderById(orderId);
+      if (order?.customerDetails?.phone) {
+        const phone = order.customerDetails.phone.replace(/[^0-9]/g, '');
+        window.open(`https://wa.me/${phone}?text=Hi%20${order.customerDetails.firstName},%20regarding%20your%20order%20%23${orderId}`, '_blank');
+      }
+    }
+
+    // --- ORDER DELETION FUNCTIONS (owner) ---
+function showDeleteConfirmation(orderId) {
+  currentDeleteOrderId = orderId;
+  const order = getOrderById(orderId);
+  
+  // Update the modal message based on order status
+  const modalTitle = document.querySelector('#delete-order-modal h2');
+  const modalMessage = document.querySelector('#delete-order-modal p');
+  
+  if (modalTitle && modalMessage) {
+    if (order?.status === 'delivered') {
+      modalTitle.innerText = 'Delete Delivered Order';
+      modalMessage.innerText = 'Are you sure you want to permanently delete this delivered order? This action cannot be undone.';
+    } else if (order?.status === 'cancelled') {
+      modalTitle.innerText = 'Delete Cancelled Order';
+      modalMessage.innerText = 'Are you sure you want to permanently delete this cancelled order? This action cannot be undone.';
+    } else {
+      modalTitle.innerText = 'Delete Order';
+      modalMessage.innerText = 'Are you sure you want to permanently delete this order? This action cannot be undone.';
+    }
+  }
+  
+  document.getElementById("delete-order-modal").classList.remove("hidden");
+}
+
+function closeDeleteOrderModal() {
+  document.getElementById("delete-order-modal").classList.add("hidden");
+  currentDeleteOrderId = null;
+}
+
+function confirmDeleteOrder() {
+  if (!currentDeleteOrderId) return;
+
+  // Find and delete the order
+  const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+  let deleted = false;
+  
+  for (let user of users) {
+    const ordersKey = `moda_orders_${user.id}`;
+    const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+    const orderIndex = orders.findIndex(o => o.id === currentDeleteOrderId);
+    
+    if (orderIndex > -1) {
+      orders.splice(orderIndex, 1);
+      localStorage.setItem(ordersKey, JSON.stringify(orders));
+      deleted = true;
+      break;
+    }
+  }
+
+  // Close modal and refresh
+  closeDeleteOrderModal();
+  
+  if (deleted) {
+    showToast("Order deleted successfully");
+    // Refresh owner dashboard
+    if (isOwnerLoggedIn && document.getElementById("owner-dashboard").classList.contains("active")) {
+      showOwnerOrders();
+    }
+    // Close tracking modal if this order was being viewed
+    if (currentTrackingOrderId === currentDeleteOrderId) {
+      closeOrderTrackingModal();
+    }
+  } else {
+    showToast("Order not found");
+  }
+  
+  currentDeleteOrderId = null;
+}
+
+    function confirmDeleteOrder() {
+      if (!currentDeleteOrderId) return;
+
+      // Find and delete the order
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      for (let user of users) {
+        const ordersKey = `moda_orders_${user.id}`;
+        const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+        const orderIndex = orders.findIndex(o => o.id === currentDeleteOrderId);
+        
+        if (orderIndex > -1) {
+          orders.splice(orderIndex, 1);
+          localStorage.setItem(ordersKey, JSON.stringify(orders));
+          break;
+        }
+      }
+
+      // Close modal and refresh
+      closeDeleteOrderModal();
+      showOwnerOrders();
+      showToast("Order deleted successfully");
+    }
+
+    // --- CUSTOMER DELETE ORDER FUNCTIONS ---
+    function showCustomerDeleteConfirmation(orderId) {
+      currentCustomerDeleteOrderId = orderId;
+      document.getElementById("customer-delete-order-modal").classList.remove("hidden");
+    }
+
+    function closeCustomerDeleteModal() {
+      document.getElementById("customer-delete-order-modal").classList.add("hidden");
+      currentCustomerDeleteOrderId = null;
+    }
+
+    function confirmCustomerDeleteOrder() {
+      if (!currentCustomerDeleteOrderId || !currentUser) return;
+
+      const ordersKey = `moda_orders_${currentUser.id}`;
+      let orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      orders = orders.filter(o => o.id !== currentCustomerDeleteOrderId);
+      localStorage.setItem(ordersKey, JSON.stringify(orders));
+
+      closeCustomerDeleteModal();
+      showToast("Order removed from history");
+      if (currentTrackingOrderId === currentCustomerDeleteOrderId) {
+        closeOrderTrackingModal();
+      }
+      router("orders"); // refresh
+    }
+
+    // --- ORDER TRACKING ---
+    function openOrderTracking(orderId) {
+      currentTrackingOrderId = orderId;
+      const modal = document.getElementById("order-tracking-modal");
+      const order = getOrderById(orderId);
+      
+      if (!order) {
+        showToast("Order not found");
+        return;
+      }
+
+      document.getElementById("tracking-order-id").textContent = `Order #${orderId}`;
+      renderTrackingTimeline(order);
+      
+      const ownerActions = document.getElementById("owner-tracking-actions");
+      if (isOwnerLoggedIn) {
+        ownerActions.classList.remove("hidden");
+      } else {
+        ownerActions.classList.add("hidden");
+      }
+
+      const whatsappBtn = document.getElementById("tracking-whatsapp-btn");
+      whatsappBtn.href = `https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20I%20want%20to%20track%20order%20${orderId}`;
+
+      // Show delete button for delivered orders (customer)
+      const deleteContainer = document.getElementById("tracking-delete-container");
+      if (order.status === 'delivered' && currentUser && order.userId === currentUser.id) {
+        deleteContainer.classList.remove("hidden");
+      } else {
+        deleteContainer.classList.add("hidden");
+      }
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeOrderTrackingModal() {
+      document.getElementById("order-tracking-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+      currentTrackingOrderId = null;
+    }
+
+    function renderTrackingTimeline(order) {
+      const timeline = document.getElementById("tracking-timeline");
+      const deliveryInfo = document.getElementById("delivery-info");
+      
+      const steps = [
+        { status: "pending", label: "Order Placed", icon: "fa-solid fa-check", date: order.date },
+        { status: "processing", label: "Processing", icon: "fa-solid fa-gear", date: order.processingAt || order.date },
+        { status: "shipped", label: "Shipped", icon: "fa-solid fa-truck", date: order.shippedAt },
+        { status: "delivered", label: "Delivered", icon: "fa-solid fa-circle-check", date: order.deliveredAt }
+      ];
+
+      const statusOrder = ["pending", "processing", "shipped", "delivered", "cancelled"];
+      const currentStepIndex = statusOrder.indexOf(order.status);
+
+      let timelineHtml = '<div class="relative flex justify-between">';
+      
+      steps.forEach((step, index) => {
+        const isCompleted = index <= currentStepIndex && order.status !== 'cancelled';
+        const isCurrent = index === currentStepIndex;
+        
+        let stepClass = 'flex flex-col items-center flex-1';
+        if (index < steps.length - 1) stepClass += ' relative';
+        
+        timelineHtml += `
+          <div class="${stepClass}">
+            <div class="relative z-10">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center mx-auto ${
+                order.status === 'cancelled' ? 'bg-red-600 text-white' :
+                isCompleted ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-400'
+              }">
+                ${order.status === 'cancelled' ? '<i class="fa-solid fa-ban"></i>' : 
+                  (isCompleted ? `<i class="${step.icon}"></i>` : index + 1)}
+              </div>
+            </div>
+            <div class="text-center mt-2">
+              <span class="text-xs font-bold ${isCurrent ? 'text-brand-navy' : 'text-gray-400'}">${step.label}</span>
+              ${step.date ? `<p class="text-[10px] text-gray-400">${new Date(step.date).toLocaleDateString()}</p>` : ''}
+            </div>
+            ${index < steps.length - 1 && order.status !== 'cancelled' ? `
+              <div class="absolute top-5 left-1/2 w-full h-0.5 ${
+                index < currentStepIndex ? 'bg-green-600' : 'bg-gray-200'
+              }" style="transform: translateX(0);"></div>
+            ` : ''}
+          </div>
+        `;
+      });
+      
+      timelineHtml += '</div>';
+
+      let deliveryHtml = `
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Order Date:</span>
+            <span class="font-medium">${new Date(order.date).toLocaleDateString()}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Delivery Address:</span>
+            <span class="font-medium text-right">${order.customerDetails.address}, ${order.customerDetails.city}</span>
+          </div>
+          <div class="flex justify-between text-sm">
+            <span class="text-gray-600">Delivery Fee:</span>
+            <span class="font-medium">${order.deliveryFee === 0 ? 'Free' : '₦' + order.deliveryFee.toLocaleString()}</span>
+          </div>
+      `;
+
+      if (order.status === 'shipped' && order.shippedAt) {
+        const estimatedDate = new Date(order.shippedAt);
+        estimatedDate.setDate(estimatedDate.getDate() + 3);
+        deliveryHtml += `
+          <div class="flex justify-between text-sm text-green-600 font-bold">
+            <span>Estimated Delivery:</span>
+            <span>${estimatedDate.toLocaleDateString()}</span>
+          </div>
+        `;
+      }
+
+      if (order.status === 'delivered') {
+        deliveryHtml += `
+          <div class="mt-3 pt-3 border-t border-gray-200">
+            <div class="flex items-center gap-2 text-green-600">
+              <i class="fa-solid fa-circle-check"></i>
+              <span class="text-sm font-bold">Delivered on ${order.deliveredAt ? new Date(order.deliveredAt).toLocaleDateString() : 'Today'}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (order.status === 'cancelled') {
+        deliveryHtml += `
+          <div class="mt-3 pt-3 border-t border-gray-200">
+            <div class="flex items-center gap-2 text-red-600">
+              <i class="fa-solid fa-ban"></i>
+              <span class="text-sm font-bold">Order Cancelled</span>
+            </div>
+          </div>
+        `;
+      }
+
+      deliveryHtml += '</div>';
+      timeline.innerHTML = timelineHtml;
+      deliveryInfo.innerHTML = deliveryHtml;
+    }
+
+    function getOrderById(orderId) {
+      const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      for (let user of users) {
+        const orders = JSON.parse(localStorage.getItem(`moda_orders_${user.id}`)) || [];
+        const order = orders.find(o => o.id === orderId);
+        if (order) return order;
+      }
+      return null;
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+  if (!isOwnerLoggedIn) {
+    showToast("Owner access required");
+    return;
+  }
+
+  const users = JSON.parse(localStorage.getItem("moda_users")) || [];
+  for (let user of users) {
+    const ordersKey = `moda_orders_${user.id}`;
+    const orders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+    const orderIndex = orders.findIndex(o => o.id === orderId);
+    
+    if (orderIndex > -1) {
+      const oldStatus = orders[orderIndex].status;
+      orders[orderIndex].status = newStatus;
+      
+      // Add timestamps
+      const now = new Date().toISOString();
+      if (newStatus === 'shipped') {
+        orders[orderIndex].shippedAt = now;
+      } else if (newStatus === 'delivered') {
+        orders[orderIndex].deliveredAt = now;
+      } else if (newStatus === 'processing' && oldStatus === 'pending') {
+        orders[orderIndex].processingAt = now;
+      } else if (newStatus === 'cancelled') {
+        orders[orderIndex].cancelledAt = now;
+      }
+      
+      localStorage.setItem(ordersKey, JSON.stringify(orders));
+      
+      // Update tracking modal if open
+      if (currentTrackingOrderId === orderId) {
+        renderTrackingTimeline(orders[orderIndex]);
+      }
+      
+      showToast(`Order #${orderId} updated to ${newStatus}`);
+      
+      // Refresh owner dashboard
+      if (isOwnerLoggedIn && document.getElementById("owner-dashboard").classList.contains("active")) {
+        showOwnerOrders();
+      }
+      
+      break;
+    }
+  }
+}
+
+    function showDeliveryConfirmation() {
+      document.getElementById("delivery-confirmation-modal").classList.remove("hidden");
+    }
+
+    function closeDeliveryConfirmationModal() {
+      document.getElementById("delivery-confirmation-modal").classList.add("hidden");
+    }
+
+    function confirmDelivery() {
+      if (!currentTrackingOrderId) return;
+      updateOrderStatus(currentTrackingOrderId, 'delivered');
+      closeDeliveryConfirmationModal();
+    }
+
+    function showCancelConfirmation(orderId) {
+      currentTrackingOrderId = orderId;
+      document.getElementById("cancel-order-modal").classList.remove("hidden");
+    }
+
+    function closeCancelOrderModal() {
+      document.getElementById("cancel-order-modal").classList.add("hidden");
+    }
+
+    function confirmCancelOrder() {
+      if (!currentTrackingOrderId) return;
+      updateOrderStatus(currentTrackingOrderId, 'cancelled');
+      closeCancelOrderModal();
+    }
+
+    // --- ROUTING ---
+    function router(view) {
+      const app = document.getElementById("app");
+      window.scrollTo(0, 0);
+
+      document.querySelectorAll("#bottom-nav button").forEach((btn) => {
+        btn.classList.remove("text-brand-navy");
+        btn.classList.add("text-gray-400");
+      });
+
+      switch (view) {
+        case "home":
+          app.innerHTML = renderHome();
+          document.getElementById("nav-home")?.classList.add("text-brand-navy");
+          document.getElementById("nav-home")?.classList.remove("text-gray-400");
+          break;
+        case "shop":
+          app.innerHTML = renderShop();
+          document.getElementById("nav-shop")?.classList.add("text-brand-navy");
+          document.getElementById("nav-shop")?.classList.remove("text-gray-400");
+          break;
+        case "about":
+          app.innerHTML = renderAbout();
+          break;
+        case "contact":
+          app.innerHTML = renderContact();
+          break;
+        case "profile":
+          app.innerHTML = renderProfile();
+          break;
+        case "orders":
+          app.innerHTML = renderOrders();
+          break;
+        case "wishlist":
+          app.innerHTML = renderWishlist();
+          break;
+      }
+    }
+
+    // --- RENDER FUNCTIONS ---
+    function renderHome() {
+      return `
+        <section class="relative h-[80vh] md:h-screen flex items-center justify-center overflow-hidden">
+          <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover">
+            <source src="modavidnew.mp4" type="video/mp4">
+          </video>
+          <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row gap-3 justify-center px-8 sm:px-0">
+              <button onclick="filterCategory('all')" class="bg-brand-gold text-brand-offwhite px-6 md:px-8 py-3 md:py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-brand-navy transition-all duration-300 text-sm md:text-base touch-manipulation">
+                Shop Collection
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-12 md:py-20 px-4 max-w-7xl mx-auto">
+          <div class="text-center mb-8 md:mb-16">
+            <h2 class="font-serif text-2xl md:text-4xl font-bold text-brand-navy mb-4">The Collection</h2>
+            <div class="w-16 md:w-24 h-1 bg-brand-gold mx-auto"></div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 max-w-4xl mx-auto">
+            ${["LH4H", "Vengeance Arc.26"].map((cat, idx) => `
+              <div onclick="filterCategory('${cat}')" class="group relative h-64 md:h-96 overflow-hidden cursor-pointer luxury-card rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300">
+                <img src="${idx === 0 ? "LH4H-IMG.jpeg" : "V.arc-img.jpeg"}" 
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                     alt="${cat}">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-300"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <h3 class="text-white font-serif text-2xl md:text-3xl font-bold border-2 border-white px-6 py-2 md:px-8 md:py-3 
+                  group-hover:bg-red-500 group-hover:text-white group-hover:border-red-500 
+                  transition-all duration-300 text-center transform group-hover:scale-105">
+                    ${cat}
+                  </h3>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 text-white text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <p class="text-sm md:text-base font-light">Explore ${cat}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="bg-white py-12 md:py-20">
+          <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-end mb-6 md:mb-12 px-2">
+              <div>
+                <h2 class="font-serif text-2xl md:text-4xl font-bold text-brand-navy mb-1 md:mb-2">Latest Drops</h2>
+                <p class="text-xs md:text-base text-gray-500">Handpicked essentials from this season.</p>
+              </div>
+              <button onclick="filterCategory('all')" class="text-brand-navy font-bold border-b-2 border-brand-gold hover:text-brand-gold transition-colors text-xs md:text-sm whitespace-nowrap ml-4">
+                View All
+              </button>
+            </div>
+            
+            <div class="product-grid">
+              ${products.slice(0, 4).map(product => renderProductCard(product)).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="py-12 bg-brand-offwhite border-t border-gray-200">
+          <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+              <div class="p-6">
+                <div class="w-16 h-16 mx-auto mb-4 bg-brand-gold/10 rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-truck-fast text-2xl text-brand-gold"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Fast Delivery</h3>
+                <p class="text-sm text-gray-600">2-4 business days within Nigeria. Same-day in Lagos for orders before 2pm.</p>
+              </div>
+              <div class="p-6">
+                <div class="w-16 h-16 mx-auto mb-4 bg-brand-gold/10 rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-shield-halved text-2xl text-brand-gold"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Secure Payment</h3>
+                <p class="text-sm text-gray-600">100% secure checkout with Paystack and WhatsApp.</p>
+              </div>
+                        <div class="p-6">
+            <div class="w-16 h-16 mx-auto mb-4 bg-brand-gold/10 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-medal text-2xl text-brand-gold"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-brand-navy mb-2">Premium Quality</h3>
+            <p class="text-sm text-gray-600">All our pieces are crafted with premium materials and attention to detail. Quality you can feel.</p>
+            </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-brand-navy text-white py-16 md:py-20 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-brand-whatsapp/20 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+          <div class="max-w-4xl mx-auto text-center px-4 relative z-10">
+            <i class="fa-brands fa-whatsapp text-5xl md:text-6xl text-brand-whatsapp mb-6"></i>
+            <h2 class="font-serif text-3xl md:text-5xl font-bold mb-4">Order via WhatsApp</h2>
+            <p class="text-gray-300 mb-8 max-w-xl mx-auto">Get personalized assistance, custom orders, and instant support. Our team is ready to help you 24/7.</p>
+            <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20I'm%20interested%20in%20your%20products" 
+               target="_blank"
+               class="inline-flex items-center gap-3 bg-brand-whatsapp text-white px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform shadow-lg">
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+              Start Chat Now
+            </a>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderShop() {
+      const filtered = currentCategory === "all" ? products : products.filter(p => p.category === currentCategory);
+
+      return `
+        <section class="relative text-white py-12 md:py-20 mb-6 md:mb-12 bg-cover bg-center md:bg-fixed" style="background-image: url('banner2.jpeg');">
+          <div class="max-w-7xl mx-auto px-4 text-center">
+            <h1 class="font-serif text-3xl md:text-5xl font-bold mb-4 capitalize">${currentCategory === "all" ? "All Products" : currentCategory}</h1>
+            <div class="flex md:justify-center gap-2 md:gap-4 overflow-x-auto no-scrollbar pb-2 md:pb-0 text-xs md:text-sm uppercase tracking-wider text-gray-300 mt-6">
+              <button onclick="filterCategory('LH4H')" class="whitespace-nowrap px-4 py-2 rounded-full border ${currentCategory === "LH4H" ? "border-brand-gold text-brand-gold" : "border-white/30 hover:border-white"} transition-colors">LH4H</button>
+              <button onclick="filterCategory('Vengeance Arc.26')" class="whitespace-nowrap px-4 py-2 rounded-full border ${currentCategory === "Vengeance Arc.26" ? "border-brand-gold text-brand-gold" : "border-white/30 hover:border-white"} transition-colors">Vengeance Arc.26</button>
+            </div>
+          </div>
+        </section>
+    
+        <section class="max-w-7xl mx-auto px-2 md:px-4 pb-20">
+          <div class="product-grid">
+            ${filtered.map(product => renderProductCard(product)).join("")}
+          </div>
+          ${filtered.length === 0 ? '<div class="text-center py-20 text-gray-500">No products found in this category.</div>' : ""}
+        </section>
+      `;
+    }
+
+    function renderProductCard(product) {
+  const isSoldOut = !product.inStock;
+  const isWishlisted = wishlist.includes(product.id);
+  const badgeClass = product.badge === "Sold Out" ? "bg-gray-800 text-white" : "bg-brand-gold text-brand-offwhite";
+
+  return `
+    <div class="group luxury-card bg-white rounded-lg overflow-hidden border border-gray-100 relative shadow-sm">
+      ${product.badge ? `<div class="absolute top-2 left-2 z-10 ${badgeClass} px-2 py-1 text-[10px] md:text-xs font-bold uppercase tracking-wider rounded">${product.badge}</div>` : ""}
+      
+      <button onclick="toggleWishlistItem(${product.id}, event)" class="absolute top-2 right-2 z-10 w-8 h-8 bg-white/90 backdrop-blur rounded-full flex items-center justify-center shadow-md transition-colors ${isWishlisted ? "text-red-500" : "text-gray-400 hover:text-red-500"}">
+        <i class="${isWishlisted ? "fa-solid" : "fa-regular"} fa-heart"></i>
+      </button>
+      
+      <div class="relative overflow-hidden aspect-[3/4] bg-gray-100" onclick="openProductModal(${product.id})">
+        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-700 ${isSoldOut ? "grayscale opacity-70" : ""}">
+      </div>
+      
+      <div class="p-3 md:p-4">
+        <p class="text-[10px] md:text-xs text-gray-400 uppercase tracking-widest mb-1">${product.category}</p>
+        <h3 class="font-serif text-sm md:text-base font-bold text-brand-navy mb-1 line-clamp-1 group-hover:text-brand-gold transition-colors cursor-pointer" onclick="openProductModal(${product.id})">${product.name}</h3>
+        <div class="flex justify-between items-center">
+          <span class="text-brand-navy font-bold text-sm md:text-base">₦${product.price.toLocaleString()}</span>
+          ${isSoldOut ? '<span class="text-[10px] font-bold text-red-500 uppercase">Sold Out</span>' : '<span class="text-[10px] text-green-600 font-medium hidden md:inline"><i class="fa-solid fa-check"></i> In Stock</span>'}
+        </div>
+        
+        ${!isSoldOut ? `
+          <!-- UPDATED: Mobile button now opens modal to select size -->
+          <button onclick="openProductModal(${product.id})" class="w-full mt-3 bg-brand-navy text-brand-offwhite py-2 rounded text-xs font-bold uppercase tracking-wider hover:bg-brand-gold hover:text-brand-navy transition-colors">
+            Select Size & Add to Cart
+          </button>
+        ` : `
+          <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20is%20${encodeURIComponent(product.name)}%20available?" 
+             target="_blank"
+             onclick="notifyOwner('stock_inquiry', {productName: '${product.name}', productId: ${product.id}})"
+             class="w-full mt-3 bg-brand-whatsapp text-white py-2 rounded text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i> Check Availability
+          </a>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+    function renderAbout() {
+      return `
+        <section class="pt-6 md:pt-10 pb-12 md:pb-20">
+          <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-8 md:mb-16">
+              <h1 class="font-serif text-3xl md:text-5xl font-bold text-brand-navy mb-4">Our Story</h1>
+              <div class="w-16 md:w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+            
+            <div class="prose prose-sm md:prose-lg mx-auto text-gray-600 font-light leading-relaxed">
+              <p class="mb-4 md:mb-6 text-lg md:text-xl">
+                Moda Wrld was born from a simple yet powerful idea: luxury should not be quiet. It should be loud, proud, and unapologetically swag.
+              </p>
+              
+              <div class="my-8 md:my-12">
+                <video class="w-full h-64 md:h-96 object-cover rounded-lg" autoplay muted loop playsinline>
+                  <source src="vid-story.mp4" type="video/mp4">
+                </video>
+              </div>
+              
+              <p class="mb-4 md:mb-6">
+                Founded in 2024, we set out to bridge the gap between high-end fashion and street culture.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <section class="pt-6 md:pt-10 pb-12 md:pb-20 min-h-screen">
+          <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 md:gap-12">
+            <div>
+              <h1 class="font-serif text-3xl md:text-5xl font-bold text-brand-navy mb-4 md:mb-6">Get in Touch</h1>
+              <p class="text-gray-600 mb-6 md:mb-8 text-base md:text-lg">Have questions? Reach out via WhatsApp for instant support.</p>
+              
+              <div class="space-y-4 md:space-y-6">
+                <a href="https://wa.me/${CONFIG.whatsapp.number}" target="_blank" class="flex items-start gap-3 md:gap-4 p-4 bg-green-50 rounded-lg border border-green-200 hover:bg-green-100 transition-colors">
+                  <div class="w-10 h-10 md:w-12 md:h-12 bg-brand-whatsapp rounded-full flex items-center justify-center text-white flex-shrink-0">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-brand-navy text-sm md:text-base">WhatsApp</h3>
+                    <p class="text-gray-600 text-xs md:text-sm">+234 907 885 9896</p>
+                    <p class="text-brand-whatsapp text-xs font-bold mt-1">Usually replies in 10 minutes</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 md:p-8 rounded-lg shadow-xl border border-gray-100">
+              <form onsubmit="handleContactSubmit(event)" class="space-y-4 md:space-y-6">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Name</label>
+                  <input type="text" required class="w-full px-3 md:px-4 py-2 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold transition-colors text-sm md:text-base">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label>
+                  <input type="email" required class="w-full px-3 md:px-4 py-2 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold transition-colors text-sm md:text-base">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Message</label>
+                  <textarea rows="4" required class="w-full px-3 md:px-4 py-2 md:py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold transition-colors text-sm md:text-base"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-navy text-brand-offwhite font-bold py-3 md:py-4 uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 rounded-lg text-sm md:text-base touch-manipulation">
+                  Send Message
+                </button>
+              </form>
+              
+              <div class="mt-6 pt-6 border-t border-gray-100 text-center">
+                <p class="text-sm text-gray-500 mb-3">Or chat with us directly</p>
+                <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20I%20have%20a%20question" 
+                   target="_blank"
+                   class="inline-flex items-center gap-2 bg-brand-whatsapp text-white px-6 py-3 rounded-lg font-bold text-sm hover:scale-105 transition-transform">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  Open WhatsApp Chat
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderProfile() {
+      if (!currentUser) {
+        openAuthModal("login");
+        return "";
+      }
+
+      return `
+        <div class="px-4 py-6 md:py-10 max-w-2xl mx-auto animate-fade-in">
+          <h1 class="font-serif text-2xl md:text-4xl font-bold text-brand-navy mb-6 md:mb-8">Edit Profile</h1>
+          
+          <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 md:p-8">
+            <form onsubmit="updateProfile(event)" class="space-y-4 md:space-y-6">
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Full Name</label>
+                <input type="text" name="name" value="${currentUser.name}" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Email</label>
+                <input type="email" value="${currentUser.email}" disabled class="w-full px-4 py-3 border border-gray-200 rounded-lg bg-gray-50 text-gray-500">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">Phone</label>
+                <input type="tel" name="phone" value="${currentUser.phone || ""}" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1 uppercase tracking-wider">New Password (leave blank to keep current)</label>
+                <div class="password-input-container">
+                  <input type="password" name="password" id="profile-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-brand-gold pr-10">
+                  <button type="button" onclick="togglePasswordVisibility('profile-password', 'toggle-profile-password')" id="toggle-profile-password" class="password-toggle">
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+              
+              <button type="submit" class="w-full bg-brand-navy text-brand-offwhite py-3 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all">
+                Save Changes
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrders() {
+      if (!currentUser) {
+        openAuthModal("login");
+        return "";
+      }
+
+      const orders = JSON.parse(localStorage.getItem(`moda_orders_${currentUser.id}`)) || [];
+
+      return `
+        <div class="px-4 py-6 md:py-10 max-w-4xl mx-auto animate-fade-in">
+          <h1 class="font-serif text-2xl md:text-4xl font-bold text-brand-navy mb-6 md:mb-8">My Orders</h1>
+          
+          ${orders.length === 0 ? `
+            <div class="text-center py-12 md:py-20 bg-white rounded-lg border border-gray-100">
+              <i class="fa-solid fa-box-open text-4xl md:text-6xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500 mb-4">No orders yet</p>
+              <button onclick="filterCategory('all')" class="bg-brand-navy text-brand-offwhite px-6 py-2 rounded-lg font-bold text-sm hover:bg-brand-gold hover:text-brand-navy transition-colors">
+                Start Shopping
+              </button>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${orders.map(order => `
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-4 md:p-6 relative">
+                  <div class="flex justify-between items-start mb-4">
+                    <div>
+                      <p class="text-xs text-gray-500 uppercase tracking-wider">Order #${order.id}</p>
+                      <p class="font-bold text-brand-navy">${new Date(order.date).toLocaleDateString()}</p>
+                    </div>
+                    <span class="status-badge ${getStatusClass(order.status)}">${order.status}</span>
+                  </div>
+                  <div class="space-y-2 mb-4">
+                    ${order.items.map(item => `
+                      <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">${item.name} x${item.quantity} ${item.size ? `(Size: ${item.size})` : ''}</span>
+                        <span class="font-medium">₦${(item.price * item.quantity).toLocaleString()}</span>
+                      </div>
+                    `).join("")}
+                  </div>
+                  <div class="border-t border-gray-100 pt-4">
+                    <div class="flex justify-between text-sm mb-1">
+                      <span>Subtotal:</span>
+                      <span>₦${(order.subtotal || order.total).toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between text-sm mb-1">
+                      <span>Delivery:</span>
+                      <span>${order.deliveryFee === 0 ? 'Free' : '₦' + (order.deliveryFee || 0).toLocaleString()}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-brand-navy text-lg">
+                      <span>Total:</span>
+                      <span>₦${order.total.toLocaleString()}</span>
+                    </div>
+                  </div>
+                  <div class="mt-4 flex gap-2">
+                    <button onclick="openOrderTracking('${order.id}')" class="flex-1 bg-brand-navy text-white py-2 rounded text-xs font-bold flex items-center justify-center gap-1 hover:bg-brand-gold transition-colors">
+                      <i class="fa-solid fa-truck"></i> Track Order
+                    </button>
+                    <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20I%20want%20to%20track%20order%20${order.id}" 
+                       target="_blank"
+                       class="flex-1 bg-brand-whatsapp text-white py-2 rounded text-xs font-bold flex items-center justify-center gap-1">
+                      <i class="fa-brands fa-whatsapp"></i> Support
+                    </a>
+                  </div>
+                  ${order.status === 'delivered' ? `
+                    <button onclick="showCustomerDeleteConfirmation('${order.id}')" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1 delete-btn" title="Remove from history">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  ` : ''}
+                  ${order.status === 'cancelled' ? `
+                    <div class="mt-3 text-center text-xs text-gray-500">
+                      <i class="fa-solid fa-info-circle"></i> This order has been cancelled
+                    </div>
+                  ` : ''}
+                </div>
+              `).reverse().join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderWishlist() {
+      const wishlistedProducts = products.filter(p => wishlist.includes(p.id));
+
+      return `
+        <div class="px-4 py-6 md:py-10 max-w-7xl mx-auto animate-fade-in">
+          <h1 class="font-serif text-2xl md:text-4xl font-bold text-brand-navy mb-6 md:mb-8">My Wishlist</h1>
+          
+          ${wishlistedProducts.length === 0 ? `
+            <div class="text-center py-12 md:py-20 bg-white rounded-lg border border-gray-100">
+              <i class="fa-regular fa-heart text-4xl md:text-6xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500 mb-4">Your wishlist is empty</p>
+              <button onclick="filterCategory('all')" class="bg-brand-navy text-brand-offwhite px-6 py-2 rounded-lg font-bold text-sm hover:bg-brand-gold hover:text-brand-navy transition-colors">
+                Explore Products
+              </button>
+            </div>
+          ` : `
+            <div class="product-grid">
+              ${wishlistedProducts.map(product => renderProductCard(product)).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // --- CHECKOUT FUNCTIONS ---
+    function openCheckoutModal() {
+      if (!currentUser) {
+        openAuthModal("login");
+        showToast("Please login to checkout");
+        return;
+      }
+
+      if (cart.length === 0) {
+        showToast("Your cart is empty");
+        return;
+      }
+
+      const modal = document.getElementById("checkout-modal");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      checkoutData = { customer: null, paymentMethod: null, deliveryFee: 0 };
+
+      const savedDetails = JSON.parse(localStorage.getItem("moda_customer_details"));
+      if (savedDetails) {
+        setTimeout(() => {
+          Object.keys(savedDetails).forEach(key => {
+            const input = document.querySelector(`[name="${key}"]`);
+            if (input) input.value = savedDetails[key];
+          });
+          calculateDeliveryFee();
+        }, 100);
+      } else {
+        calculateDeliveryFee();
+      }
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkout-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+      goToStep(1);
+    }
+
+    function goToStep(step) {
+      document.querySelectorAll(".checkout-step").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`checkout-step-${step}`).classList.remove("hidden");
+
+      for (let i = 1; i <= 3; i++) {
+        const indicator = document.getElementById(`step-${i}-indicator`);
+        const line = document.getElementById(`step-line-${i}`);
+
+        if (i < step) {
+          indicator.classList.add("completed");
+          indicator.classList.remove("active");
+          indicator.innerHTML = '<i class="fa-solid fa-check text-xs"></i>';
+          if (line) line.classList.add("bg-brand-navy");
+        } else if (i === step) {
+          indicator.classList.add("active");
+          indicator.classList.remove("completed");
+          indicator.innerText = i;
+          if (line) line.classList.remove("bg-brand-navy");
+        } else {
+          indicator.classList.remove("active", "completed");
+          indicator.innerText = i;
+          if (line) line.classList.remove("bg-brand-navy");
+        }
+      }
+    }
+
+    function proceedToStep2(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+
+      calculateDeliveryFee();
+
+      checkoutData.customer = {
+        firstName: formData.get("firstName"),
+        lastName: formData.get("lastName"),
+        email: formData.get("email"),
+        phone: formData.get("phone"),
+        address: formData.get("address"),
+        city: formData.get("city"),
+        state: document.getElementById('delivery-state')?.value || "",
+        postalCode: formData.get("postalCode"),
+        locationType: document.querySelector('input[name="locationType"]:checked')?.value || "other",
+      };
+
+      if (document.getElementById("save-details").checked) {
+        localStorage.setItem("moda_customer_details", JSON.stringify(checkoutData.customer));
+      }
+
+      goToStep(2);
+    }
+
+    function selectPaymentMethod(method) {
+      checkoutData.paymentMethod = method;
+      document.querySelectorAll(".payment-method").forEach(el => {
+        el.classList.remove("selected");
+        const checkFill = el.querySelector(".check-fill");
+        if (checkFill) checkFill.classList.add("hidden");
+      });
+      const selected = document.getElementById(`method-${method}`);
+      if (selected) {
+        selected.classList.add("selected");
+        const checkFill = selected.querySelector(".check-fill");
+        if (checkFill) checkFill.classList.remove("hidden");
+      }
+    }
+
+    function proceedToStep3() {
+      if (!checkoutData.paymentMethod) {
+        showToast("Please select a payment method");
+        return;
+      }
+      goToStep(3);
+      renderPaymentForm();
+    }
+
+    function updatePaymentSummary() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      const subtotalEl = document.getElementById("payment-subtotal");
+      const deliveryEl = document.getElementById("payment-delivery");
+      const totalEl = document.getElementById("payment-total");
+      const finalEl = document.getElementById("final-amount");
+
+      if (subtotalEl) subtotalEl.innerText = "₦" + subtotal.toLocaleString();
+      if (deliveryEl) deliveryEl.innerText = deliveryFee === 0 ? 'Free' : '₦' + deliveryFee.toLocaleString();
+      if (totalEl) totalEl.innerText = "₦" + total.toLocaleString();
+      if (finalEl) finalEl.innerText = "₦" + total.toLocaleString();
+    }
+
+    function renderPaymentForm() {
+      const container = document.getElementById("payment-form-container");
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      switch (checkoutData.paymentMethod) {
+        case "paystack":
+          container.innerHTML = `
+            <div class="space-y-4">
+              <p class="text-sm text-gray-600 text-center mb-4">You will be redirected to Paystack to complete your payment securely.</p>
+              <button onclick="processPaystackPayment()" class="w-full bg-brand-navy text-brand-offwhite py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock"></i>
+                Pay ₦${total.toLocaleString()} with Paystack
+              </button>
+            </div>
+          `;
+          break;
+
+        case "flutterwave":
+          container.innerHTML = `
+            <div class="space-y-4">
+              <p class="text-sm text-gray-600 text-center mb-4">Pay with card, bank transfer, USSD, or mobile money via Flutterwave.</p>
+              <button onclick="processFlutterwavePayment()" class="w-full bg-purple-600 text-white py-4 rounded-lg font-bold uppercase tracking-widest hover:bg-purple-700 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bolt"></i>
+                Pay ₦${total.toLocaleString()} with Flutterwave
+              </button>
+            </div>
+          `;
+          break;
+
+        case "whatsapp":
+          const itemsList = cart.map(item => `${item.name} (Qty: ${item.quantity}${item.size ? `, Size: ${item.size}` : ''})`).join("%0A");
+          const message = `Hi Moda Wrld,%0A%0AI want to place an order:%0A%0A${itemsList}%0A%0ASubtotal: ₦${subtotal.toLocaleString()}%0ADelivery: ${deliveryFee === 0 ? 'Free' : '₦' + deliveryFee.toLocaleString()}%0ATotal: ₦${total.toLocaleString()}%0A%0ACustomer: ${checkoutData.customer.firstName} ${checkoutData.customer.lastName}%0AAddress: ${checkoutData.customer.address}, ${checkoutData.customer.city}, ${checkoutData.customer.state}%0APhone: ${checkoutData.customer.phone}`;
+
+          container.innerHTML = `
+            <div class="space-y-4 text-center">
+              <div class="w-16 h-16 bg-brand-whatsapp rounded-full flex items-center justify-center text-white text-2xl mx-auto mb-4">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <p class="text-gray-600 mb-4">Complete your order via WhatsApp. Our team will assist you with payment and delivery.</p>
+              <a href="https://wa.me/${CONFIG.whatsapp.number}?text=${message}" 
+                 target="_blank"
+                 onclick="saveWhatsAppOrder()"
+                 class="inline-flex items-center gap-2 bg-brand-whatsapp text-white px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform shadow-lg w-full justify-center">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                Complete Order on WhatsApp
+              </a>
+              <p class="text-xs text-gray-500 mt-4">You'll be redirected to WhatsApp to chat with our sales team</p>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    // --- PAYMENT PROCESSORS ---
+    function processPaystackPayment() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      if (CONFIG.paystack.publicKey.includes("your_paystack_key")) {
+        simulatePayment("Paystack");
+        return;
+      }
+
+      let handler = PaystackPop.setup({
+        key: CONFIG.paystack.publicKey,
+        email: checkoutData.customer.email,
+        amount: total * 100,
+        currency: "NGN",
+        ref: "MODA_" + Date.now(),
+        metadata: {
+          custom_fields: [
+            { display_name: "Customer Name", variable_name: "customer_name", value: `${checkoutData.customer.firstName} ${checkoutData.customer.lastName}` },
+            { display_name: "Phone", variable_name: "customer_phone", value: checkoutData.customer.phone },
+          ],
+        },
+        callback: function (response) {
+          completeOrder(response.reference, "paystack");
+        },
+        onClose: function () {
+          showToast("Payment cancelled");
+        },
+      });
+
+      handler.openIframe();
+    }
+
+    function processFlutterwavePayment() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      if (CONFIG.flutterwave.publicKey.includes("your-flutterwave-key")) {
+        simulatePayment("Flutterwave");
+        return;
+      }
+
+      FlutterwaveCheckout({
+        public_key: CONFIG.flutterwave.publicKey,
+        tx_ref: "MODA_" + Date.now(),
+        amount: total,
+        currency: "NGN",
+        payment_options: "card, banktransfer, ussd, mobilemoney",
+        customer: {
+          email: checkoutData.customer.email,
+          phone_number: checkoutData.customer.phone,
+          name: `${checkoutData.customer.firstName} ${checkoutData.customer.lastName}`,
+        },
+        customizations: {
+          title: "Moda Wrld",
+          description: "Luxury Streetwear Purchase",
+          logo: "https://via.placeholder.com/150x150/000000/C41E3A?text=MODA",
+        },
+        callback: function (response) {
+          if (response.status === "successful") {
+            completeOrder(response.transaction_id, "flutterwave");
+          }
+        },
+        onclose: function () {
+          showToast("Payment window closed");
+        },
+      });
+    }
+
+    function simulatePayment(gateway) {
+      document.getElementById("payment-form-container").classList.add("hidden");
+      document.getElementById("payment-processing").classList.remove("hidden");
+
+      setTimeout(() => {
+        document.getElementById("payment-processing").classList.add("hidden");
+        document.getElementById("payment-form-container").classList.remove("hidden");
+        
+        if (confirm(`Demo Mode: Simulate successful ${gateway} payment?`)) {
+          completeOrder("DEMO_" + Date.now(), gateway.toLowerCase().replace(' ', ''));
+        }
+      }, 2000);
+    }
+
+    function saveWhatsAppOrder() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      notifyOwner("whatsapp_order", {
+        customerName: `${checkoutData.customer.firstName} ${checkoutData.customer.lastName}`,
+        customerEmail: checkoutData.customer.email,
+        customerPhone: checkoutData.customer.phone,
+        items: cart.map(item => `${item.name} x${item.quantity}${item.size ? ` (${item.size})` : ''}`).join(", "),
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        address: `${checkoutData.customer.address}, ${checkoutData.customer.city}, ${checkoutData.customer.state}`,
+      });
+
+      const order = {
+        id: "WA_" + Date.now(),
+        userId: currentUser.id,
+        date: new Date().toISOString(),
+        items: [...cart],
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        status: "pending",
+        paymentMethod: "whatsapp",
+        customerDetails: checkoutData.customer,
+      };
+
+      const ordersKey = `moda_orders_${currentUser.id}`;
+      const existingOrders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      existingOrders.push(order);
+      localStorage.setItem(ordersKey, JSON.stringify(existingOrders));
+
+      cart = [];
+      localStorage.setItem("moda_cart", JSON.stringify(cart));
+      updateCartUI();
+      closeCheckoutModal();
+
+      showToast("Order sent! Complete via WhatsApp");
+    }
+
+    function completeOrder(reference, gateway) {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const deliveryFee = checkoutData?.deliveryFee || 0;
+      const total = subtotal + deliveryFee;
+
+      notifyOwner("new_order", {
+        orderId: reference,
+        customerName: `${checkoutData.customer.firstName} ${checkoutData.customer.lastName}`,
+        customerEmail: checkoutData.customer.email,
+        customerPhone: checkoutData.customer.phone,
+        items: cart.map(item => `${item.name} x${item.quantity}${item.size ? ` (${item.size})` : ''}`).join(", "),
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        address: `${checkoutData.customer.address}, ${checkoutData.customer.city}, ${checkoutData.customer.state}`,
+        paymentMethod: gateway,
+      });
+
+      const order = {
+        id: reference,
+        userId: currentUser.id,
+        date: new Date().toISOString(),
+        items: [...cart],
+        subtotal: subtotal,
+        deliveryFee: deliveryFee,
+        total: total,
+        status: "processing",
+        paymentMethod: gateway,
+        customerDetails: checkoutData.customer,
+        processingAt: new Date().toISOString(),
+      };
+
+      const ordersKey = `moda_orders_${currentUser.id}`;
+      const existingOrders = JSON.parse(localStorage.getItem(ordersKey)) || [];
+      existingOrders.push(order);
+      localStorage.setItem(ordersKey, JSON.stringify(existingOrders));
+
+      cart = [];
+      localStorage.setItem("moda_cart", JSON.stringify(cart));
+      updateCartUI();
+      closeCheckoutModal();
+
+      showToast("Payment successful! Order confirmed.");
+
+      setTimeout(() => {
+        router("orders");
+      }, 1500);
+    }
+
+    // --- CART FUNCTIONS ---
+    function addToCart(productId) {
+      if (!currentUser) {
+        openAuthModal("login");
+        showToast("Please login to add items to cart");
+        return;
+      }
+      // Open product modal to select size instead of directly adding
+      openProductModal(productId);
+      showToast("Please select a size first");
+
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.inStock) return;
+
+      const existingItem = cart.find(item => item.id === productId);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      localStorage.setItem("moda_cart", JSON.stringify(cart));
+      updateCartUI();
+      showToast(`${product.name} added to cart`);
+    }
+
+    function addToCartWithSize(productId) {
+      if (!currentUser) {
+        openAuthModal("login");
+        showToast("Please login to add items to cart");
+        return;
+      }
+
+      const size = currentSelectedSize;
+      if (!size) {
+        showToast("Please select a size");
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product || !product.inStock) return;
+
+      const existingItem = cart.find(item => item.id === productId && item.size === size);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1, size: size });
+      }
+
+      localStorage.setItem("moda_cart", JSON.stringify(cart));
+      updateCartUI();
+      showToast(`${product.name} (Size: ${size}) added to cart`);
+    }
+
+    function selectSize(btn, size) {
+      document.querySelectorAll(".size-option").forEach(opt => {
+        opt.classList.remove("bg-brand-gold", "text-brand-offwhite", "border-brand-gold");
+        opt.classList.add("border-gray-300");
+      });
+      btn.classList.remove("border-gray-300");
+      btn.classList.add("bg-brand-gold", "text-brand-offwhite", "border-brand-gold");
+      currentSelectedSize = size;
+      document.getElementById("selected-size").value = size;
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      localStorage.setItem("moda_cart", JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function updateQuantity(productId, change) {
+      const item = cart.find(item => item.id === productId);
+      if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+          removeFromCart(productId);
+        } else {
+          localStorage.setItem("moda_cart", JSON.stringify(cart));
+          updateCartUI();
+        }
+      }
+    }
+
+    function updateCartUI() {
+      const cartCount = document.getElementById("cart-count");
+      const cartItems = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
+      const mobileBadge = document.getElementById("mobile-cart-badge");
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+      if (cartCount) {
+        cartCount.innerText = totalItems;
+        cartCount.classList.toggle("opacity-0", totalItems === 0);
+      }
+
+      if (mobileBadge) {
+        mobileBadge.classList.toggle("hidden", totalItems === 0);
+      }
+
+      if (cartItems) {
+        if (cart.length === 0) {
+          cartItems.innerHTML = `
+            <div class="text-center text-gray-400 mt-20">
+              <i class="fa-solid fa-bag-shopping text-4xl mb-4"></i>
+              <p>Your cart is empty</p>
+              <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20I%20want%20to%20place%20an%20order" 
+                 target="_blank"
+                 class="inline-block mt-4 text-brand-whatsapp font-bold text-sm">
+                <i class="fa-brands fa-whatsapp"></i> Order via WhatsApp instead
+              </a>
+            </div>`;
+        } else {
+          cartItems.innerHTML = cart.map(item => `
+            <div class="flex gap-3 md:gap-4 py-4 border-b border-gray-100 animate-fade-in">
+              <img src="${item.image}" class="w-16 h-20 md:w-20 md:h-24 object-cover rounded bg-gray-100">
+              <div class="flex-1 min-w-0">
+                <h4 class="font-serif font-bold text-brand-navy text-sm mb-1 truncate">${item.name}</h4>
+                <p class="text-brand-gold font-bold mb-2 text-sm">₦${item.price.toLocaleString()}</p>
+                ${item.size ? `<p class="text-xs text-gray-500 mb-1">Size: ${item.size}</p>` : ""}
+                <div class="flex items-center gap-2 md:gap-3">
+                  <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 md:w-8 md:h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-brand-navy text-xs md:text-sm touch-manipulation">-</button>
+                  <span class="text-sm font-medium w-4 text-center">${item.quantity}</span>
+                  <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 md:w-8 md:h-8 rounded-full border border-gray-300 flex items-center justify-center hover:border-brand-navy text-xs md:text-sm touch-manipulation">+</button>
+                </div>
+              </div>
+              <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 self-start p-1">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          `).join("");
+        }
+      }
+
+      if (cartTotal) {
+        cartTotal.innerText = "₦" + totalPrice.toLocaleString();
+      }
+    }
+
+    function toggleCart() {
+      if (!currentUser) {
+        openAuthModal("login");
+        showToast("Please login to view cart");
+        return;
+      }
+
+      const drawer = document.getElementById("cart-drawer");
+      const panel = document.getElementById("cart-panel");
+
+      if (drawer.classList.contains("hidden")) {
+        drawer.classList.remove("hidden");
+        setTimeout(() => {
+          panel.classList.remove("translate-x-full");
+        }, 10);
+        document.body.style.overflow = "hidden";
+      } else {
+        panel.classList.add("translate-x-full");
+        setTimeout(() => {
+          drawer.classList.add("hidden");
+        }, 300);
+        document.body.style.overflow = "auto";
+      }
+    }
+
+    // --- WISHLIST FUNCTIONS ---
+    function toggleWishlistItem(productId, event) {
+      if (event) event.stopPropagation();
+
+      const index = wishlist.indexOf(productId);
+      if (index > -1) {
+        wishlist.splice(index, 1);
+        showToast("Removed from wishlist");
+      } else {
+        wishlist.push(productId);
+        showToast("Added to wishlist");
+      }
+
+      localStorage.setItem("moda_wishlist", JSON.stringify(wishlist));
+      updateWishlistUI();
+
+      if (document.getElementById("app").innerHTML.includes("My Wishlist")) {
+        router("wishlist");
+      }
+    }
+
+    function updateWishlistUI() {
+      const count = document.getElementById("wishlist-count");
+      if (count) {
+        count.innerText = wishlist.length;
+      }
+    }
+
+    // --- PRODUCT MODAL ---
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const modal = document.getElementById("product-modal");
+      const content = document.getElementById("modal-content");
+
+      const isSoldOut = !product.inStock;
+      const isWishlisted = wishlist.includes(productId);
+
+      content.innerHTML = `
+        <div class="h-64 md:h-auto bg-gray-100 md:aspect-square">
+          <img src="${product.image}" class="w-full h-full object-cover" alt="${product.name}">
+        </div>
+        <div class="p-4 md:p-8 lg:p-12 flex flex-col justify-center">
+          <div class="flex justify-between items-start mb-2">
+            <p class="text-brand-gold uppercase tracking-widest text-xs font-bold">${product.category}</p>
+            <button onclick="toggleWishlistItem(${product.id}); closeProductModal(); openProductModal(${product.id})" class="text-2xl ${isWishlisted ? "text-red-500" : "text-gray-300"} transition-colors">
+              <i class="${isWishlisted ? "fa-solid" : "fa-regular"} fa-heart"></i>
+            </button>
+          </div>
+          <h2 class="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-brand-navy mb-2 md:mb-4">${product.name}</h2>
+          <p class="text-xl md:text-2xl font-bold text-brand-navy mb-4 md:mb-6">₦${product.price.toLocaleString()}</p>
+          
+          <p class="text-gray-600 mb-6 md:mb-8 leading-relaxed text-sm md:text-base">${product.description}</p>
+          
+          <div class="space-y-3 md:space-y-4">
+            ${isSoldOut ? `
+              <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span class="font-bold">Out of Stock</span> - Check availability via WhatsApp
+              </div>
+              <a href="https://wa.me/${CONFIG.whatsapp.number}?text=Hi%20Moda%20Wrld,%20is%20${encodeURIComponent(product.name)}%20available?" 
+                 target="_blank"
+                 onclick="notifyOwner('stock_inquiry', {productName: '${product.name}', productId: ${product.id}})"
+                 class="w-full bg-brand-whatsapp text-white font-bold py-3 uppercase tracking-widest rounded-lg flex items-center justify-center gap-2 hover:scale-105 transition-transform text-sm">
+                <i class="fa-brands fa-whatsapp"></i> Check Availability
+              </a>
+            ` : `
+              <div class="flex items-start gap-3 bg-gradient-to-r from-green-50 to-green-100 border border-green-300 rounded-xl p-4 shadow-sm hover:shadow-md transition duration-300">
+
+            <!-- Icon -->
+                        
+
+                        <!-- Content -->
+                        <div class="text-sm text-green-800 leading-relaxed">
+                            <span class="inline-block bg-green-600 text-white text-xs px-2 py-1 rounded-full mb-2">
+            Available
+            </span>
+                            <p class="font-semibold text-base mb-1">In Stock</p>
+                            <p>
+                            All orders require approximately <span class="font-semibold">1 week</span> for production. 
+                            Once completed, delivery will be processed and shipped within 
+                            <span class="font-semibold">2–3 days</span>.
+                            </p>
+                        </div>
+
+                        </div>
+              
+              <div class="mb-4">
+                <label class="block text-xs font-bold text-gray-700 mb-2 uppercase tracking-wider">Select Size</label>
+                <div class="flex flex-wrap gap-2">
+                  ${product.sizes && product.sizes.length > 0 ? product.sizes.map(size => `
+                    <button type="button" 
+                            onclick="selectSize(this, '${size}')" 
+                            class="size-option px-4 py-2 border border-gray-300 rounded text-sm font-medium hover:border-brand-gold hover:text-brand-gold focus:outline-none transition-colors"
+                            data-size="${size}">
+                      ${size}
+                    </button>
+                  `).join("") : '<span class="text-sm text-gray-500">No size options</span>'}
+                </div>
+                <input type="hidden" id="selected-size" value="">
+              </div>
+
+              <button onclick="addToCartWithSize(${product.id}); closeProductModal()" 
+                      class="w-full bg-brand-navy text-brand-offwhite font-bold py-3 md:py-4 uppercase tracking-widest hover:bg-brand-gold hover:text-brand-navy transition-all duration-300 shadow-lg rounded-lg text-sm md:text-base touch-manipulation">
+                Add to Cart
+              </button>
+              
+            `}
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.add("hidden");
+      document.body.style.overflow = "auto";
+    }
+
+    // --- UTILITY FUNCTIONS ---
+    function filterCategory(cat) {
+      currentCategory = cat;
+      router("shop");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msg = document.getElementById("toast-message");
+      msg.innerText = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+      btn.innerText = "Sending...";
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerText = "Message Sent!";
+        btn.classList.add("bg-green-600");
+        e.target.reset();
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.disabled = false;
+          btn.classList.remove("bg-green-600");
+        }, 3000);
+      }, 1500);
+    }
+
+    function updateProfile(e) {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+
+      currentUser.name = formData.get("name");
+      currentUser.phone = formData.get("phone");
+
+      if (formData.get("password")) {
+        currentUser.password = formData.get("password");
+      }
+
+      localStorage.setItem("moda_user", JSON.stringify(currentUser));
+
+      let users = JSON.parse(localStorage.getItem("moda_users")) || [];
+      const index = users.findIndex(u => u.id === currentUser.id);
+      if (index > -1) {
+        users[index] = currentUser;
+        localStorage.setItem("moda_users", JSON.stringify(users));
+      }
+
+      updateAuthUI();
+      showToast("Profile updated successfully");
+    }
+
+    // Close modals on escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductModal();
+        closeAuthModal();
+        closeCheckoutModal();
+        closeOwnerModal();
+        closeOwnerDashboard();
+        closeOrderTrackingModal();
+        closeDeliveryConfirmationModal();
+        closeCancelOrderModal();
+        closeDeleteOrderModal();
+        closeClearNotificationsModal();
+        closeCustomerDeleteModal();
+        closeForgotModal();
+      }
+    });
+  </script>
+</body>
+</html>
